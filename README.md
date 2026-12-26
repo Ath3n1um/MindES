@@ -6,9 +6,9 @@ Herramientas de entrenamiento cognitivo en HTML, CSS y JavaScript sin dependenci
 
 - `index.html`: dashboard con enlaces a las tres herramientas.
 - `styles.css`: tema oscuro y componentes compartidos (paleta, panel, estadísticas, botones, tarjetas).
-- `n-back.html` / `n-back.js` / `n-back.test.js`: entrenamiento N-back dual adaptativo.
-- `posner.html` / `posner.js` / `posner.test.js`: entrenamiento Posner adaptativo.
-- `rrt.html` / `rrt.js` / `rrt.test.js`: entrenamiento RRT/SMART y evaluación RAI.
+- `n-back/`: entrenamiento N-back dual adaptativo (`n-back.html`, `n-back.js`, `n-back.test.js`).
+- `posner/`: entrenamiento Posner adaptativo (`posner.html`, `posner.js`, `posner.test.js`).
+- `rrt/`: entrenamiento RRT/SMART y evaluación RAI (`rrt.html`, `rrt.js`, `rrt.test.js`).
 
 Cada herramienta mantiene su propio CSS específico dentro del HTML y comparte `styles.css`. La lógica de cada herramienta está en su `.js` como IIFE con exportación para Node; la interfaz del navegador vive en la misma IIFE, después del bloque de exportación.
 
@@ -19,9 +19,9 @@ Abrir `index.html` en un navegador moderno.
 ## Tests
 
 ```sh
-node n-back.test.js
-node posner.test.js
-node rrt.test.js
+node n-back/n-back.test.js
+node posner/posner.test.js
+node rrt/rrt.test.js
 ```
 
 Cada test imprime `ok` si pasa. No requieren instalar nada.

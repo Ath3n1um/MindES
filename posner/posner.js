@@ -2,8 +2,8 @@
   'use strict';
 
   const NUMERALS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
-  const CHINESE = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
-  const SCRIPTS = ['arabic', 'chinese'];
+  const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+  const SCRIPTS = ['arabic', 'roman'];
 
   // Ma et al. (2020), Table 1: 10 difficulty levels from 1200 ms down to 300 ms.
   const DIFFICULTY_MS = [1200, 1100, 1000, 900, 800, 700, 600, 500, 400, 300];
@@ -18,7 +18,7 @@
   const RULES = {
     1: {
       name: 'Formato físico',
-      prompt: '¿Ambos números tienen el mismo formato físico? Pulsa J si ambos son arábigos o ambos son chinos; pulsa F si mezclan formatos.',
+      prompt: '¿Ambos números tienen el mismo formato físico? Pulsa J si ambos son arábigos o ambos son romanos; pulsa F si mezclan formatos.',
     },
     2: {
       name: 'Significado',
@@ -51,14 +51,14 @@
   }
 
   function otherScript(script) {
-    return script === 'arabic' ? 'chinese' : 'arabic';
+    return script === 'arabic' ? 'roman' : 'arabic';
   }
 
   function makeToken(script, value) {
     return {
       script,
       value,
-      text: (script === 'arabic' ? NUMERALS : CHINESE)[value - 1],
+      text: (script === 'arabic' ? NUMERALS : ROMAN)[value - 1],
     };
   }
 
@@ -216,7 +216,7 @@
 
   const api = {
     NUMERALS,
-    CHINESE,
+    ROMAN,
     RULES,
     DIFFICULTY_MS,
     TRAINING_LEVELS,
@@ -393,6 +393,7 @@
   }
 
   function showTaskPanel() {
+    document.querySelector('.app').classList.add('is-training');
     $('setup').hidden = true;
     $('summary').hidden = true;
     $('task').hidden = false;
@@ -472,9 +473,6 @@
       `<div class="rule-tag">Regla ${trial.rule} · ${rule.name}</div>` +
       `<p class="rule-detail">${rule.prompt}</p>`;
     $('continueBtn').hidden = false;
-    $('taskHint').textContent = ctx.mode === 'training'
-      ? 'Lee la regla y pulsa Espacio. Después verás una cruz roja (500 ms) y el par de números durante el tiempo de exposición del nivel.'
-      : 'Lee la regla y pulsa Espacio. Después verás una cruz roja (500 ms) y el par de números durante 2,5 s. No hay adaptación en la evaluación.';
   }
 
   function continueFromRule() {
@@ -532,13 +530,14 @@
 
   function statsHtml(stats) {
     const rt = stats.meanRt == null ? '—' : `${Math.round(stats.meanRt)} ms`;
-    return `<p>Ensayos: <strong>${stats.total}</strong> · Aciertos: <strong>${stats.correct}</strong> · ` +
-      `Errores: <strong>${stats.errors}</strong> (${stats.wrong} incorrectos, ${stats.omissions} sin respuesta) · ` +
+    return `<p>Ensayos: <strong>${stats.total}</strong> · Aciertos: <strong class="ok">${stats.correct}</strong> · ` +
+      `Errores: <strong class="danger">${stats.errors}</strong> (${stats.wrong} incorrectos, ${stats.omissions} sin respuesta) · ` +
       `Precisión: <strong>${Math.round(stats.accuracy * 100)} %</strong> · ` +
       `TR medio de aciertos: <strong>${rt}</strong></p>`;
   }
 
   function showSummary(title, bodyHtml, nextLabel, nextAction, homeLabel, homeAction) {
+    document.querySelector('.app').classList.remove('is-training');
     $('task').hidden = true;
     $('summary').hidden = false;
     $('abort').hidden = true;
@@ -671,6 +670,7 @@
   }
 
   function showSetup() {
+    document.querySelector('.app').classList.remove('is-training');
     ctx = null;
     cancelRun();
     $('task').hidden = true;

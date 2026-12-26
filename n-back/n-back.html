@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Entrenamiento N-back dual</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../styles.css">
   <style>
     .board {
       display: grid;
@@ -15,9 +15,8 @@
       aspect-ratio: 1;
     }
     .cell, .center {
-      border: 1px solid var(--border);
       border-radius: 12px;
-      background: #0d1624;
+      background: #111111;
       display: grid;
       place-items: center;
       position: relative;
@@ -28,17 +27,17 @@
       height: 58%;
       border-radius: 12px;
       background: var(--accent);
-      box-shadow: 0 0 26px rgba(76, 154, 255, .75);
+      box-shadow: 0 0 26px rgba(255, 255, 255, .4);
     }
-    .center { color: var(--muted); font-weight: 650; border-style: dashed; }
+    .keys.single { grid-template-columns: 1fr; }
     table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: .92rem; }
-    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+    th, td { text-align: left; padding: 6px 8px; }
     th { color: var(--muted); font-weight: 600; }
   </style>
 </head>
 <body>
   <main class="app">
-    <a class="back" href="index.html">← Inicio</a>
+    <a class="back" href="../index.html">← Inicio</a>
     <header>
       <h1>Entrenamiento N-back dual</h1>
       <p class="sub">Memoria de trabajo visoespacial y auditiva con dificultad adaptativa</p>
@@ -52,13 +51,20 @@
     </section>
 
     <section id="setup" class="panel">
-      <p>En cada ensayo aparecerá un cuadrado azul en una de 8 posiciones y sonará una letra.</p>
+      <p>En cada ensayo aparecerá un cuadrado en una de 8 posiciones (visual) y/o sonará una letra (auditiva), según la modalidad elegida.</p>
       <ul>
         <li>Pulsa <strong>A</strong> si la <strong>posición</strong> coincide con la de hace N ensayos.</li>
         <li>Pulsa <strong>L</strong> si la <strong>letra</strong> coincide con la de hace N ensayos.</li>
         <li>Si coinciden ambas, pulsa las dos teclas. El nivel N se ajusta al terminar cada bloque.</li>
       </ul>
       <div class="fields">
+        <label>Modalidad
+          <select id="mode">
+            <option value="both">Visual y auditivo</option>
+            <option value="visual">Solo visual</option>
+            <option value="auditory">Solo auditivo</option>
+          </select>
+        </label>
         <label>Regla adaptativa
           <select id="rule">
             <option value="errors">Errores por bloque (&lt;3 sube, &gt;5 baja)</option>
@@ -72,17 +78,17 @@
           <input id="stim" type="number" min="200" max="2000" step="100" value="500">
         </label>
       </div>
+      <p class="hint">Cada ensayo dura 3 s (estímulo + intervalo). También puedes usar los botones en pantalla.</p>
       <button id="start" class="primary">Iniciar sesión</button>
       <p id="history" class="hint"></p>
     </section>
 
     <section id="task" class="panel" hidden>
       <div id="board" class="board" role="img" aria-label="Tablero de 8 posiciones"></div>
-      <div class="keys">
+      <div id="keys" class="keys">
         <button id="keyVis" class="key">A · Posición</button>
         <button id="keyAud" class="key">L · Letra</button>
       </div>
-      <p class="hint">Cada ensayo dura 3 s (estímulo + intervalo). También puedes usar los botones en pantalla.</p>
       <button id="abort" class="ghost">Terminar sesión</button>
     </section>
 

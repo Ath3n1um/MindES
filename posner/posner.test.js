@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const {
   NUMERALS,
-  CHINESE,
+  ROMAN,
   DIFFICULTY_MS,
   generateBlock,
   scoreTrials,
@@ -17,7 +17,7 @@ function seeded(seed) {
 }
 
 function tokenText(token) {
-  return (token.script === 'arabic' ? NUMERALS : CHINESE)[token.value - 1];
+  return (token.script === 'arabic' ? NUMERALS : ROMAN)[token.value - 1];
 }
 
 function checkBlock(levels, perLevel, seed) {

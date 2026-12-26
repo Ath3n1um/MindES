@@ -626,12 +626,14 @@
   }
 
   function showTask() {
+    document.querySelector('.app').classList.add('is-training');
     $('setup').hidden = true;
     $('summary').hidden = true;
     $('task').hidden = false;
   }
 
   function showSetup() {
+    document.querySelector('.app').classList.remove('is-training');
     clearTimers();
     ctx = null;
     hideFeedback();
@@ -644,6 +646,7 @@
   }
 
   function showSummary(title, bodyHtml, nextLabel, nextAction, homeLabel, homeAction) {
+    document.querySelector('.app').classList.remove('is-training');
     clearTimers();
     if (ctx) {
       ctx.accepting = false;

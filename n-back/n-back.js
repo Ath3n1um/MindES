@@ -25,16 +25,20 @@
     return items;
   }
 
+  const MODES = ['both', 'visual', 'auditory'];
+
   // Target plan from Jaeggi et al. (2008): 6 visual and 6 auditory targets per block,
-  // 4 of each in only one modality and 2 simultaneous in both.
-  function generateBlock(n, rng = Math.random, trials = 20 + n) {
+  // 4 of each in only one modality and 2 simultaneous in both. Single-modality modes
+  // keep 6 targets of the active modality and no targets of the inactive one.
+  function generateBlock(n, rng = Math.random, trials = 20 + n, mode = 'both') {
     if (!Number.isInteger(n) || n < 1) throw new Error('n must be an integer >= 1');
     if (trials - n < 10) throw new Error('block too short for target plan');
+    if (!MODES.includes(mode)) throw new Error(`unknown mode: ${mode}`);
 
     const slots = shuffle(Array.from({ length: trials - n }, (_, i) => i + n), rng);
-    const both = new Set(slots.slice(0, 2));
-    const visOnly = new Set(slots.slice(2, 6));
-    const audOnly = new Set(slots.slice(6, 10));
+    const both = new Set(mode === 'both' ? slots.slice(0, 2) : []);
+    const visOnly = new Set(mode === 'visual' ? slots.slice(0, 6) : mode === 'both' ? slots.slice(2, 6) : []);
+    const audOnly = new Set(mode === 'auditory' ? slots.slice(0, 6) : mode === 'both' ? slots.slice(6, 10) : []);
 
     const locationIdx = [];
     const letterIdx = [];
@@ -74,6 +78,7 @@
 
     return {
       n,
+      mode,
       locations: locationIdx,
       letters: letterIdx.map((i) => LETTERS[i]),
       targets,
@@ -120,7 +125,7 @@
     return n;
   }
 
-  const api = { LOCATIONS, LETTERS, ISI_MS, generateBlock, scoreBlock, nextLevel };
+  const api = { LOCATIONS, LETTERS, ISI_MS, MODES, generateBlock, scoreBlock, nextLevel };
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
@@ -132,6 +137,7 @@
   const $ = (id) => document.getElementById(id);
   const STORE_KEY = 'nback-v1';
   const rules = { errors: 'Errores por bloque (<3 sube, >5 baja)', accuracy: 'Precisión (>90% sube, <70% baja)' };
+  const modes = { both: 1, visual: 1, auditory: 1 };
 
   let store = loadStore();
   let cells = [];
@@ -176,8 +182,7 @@
       const el = document.createElement('div');
       if (pos === -1) {
         el.className = 'center';
-        el.id = 'centerLevel';
-        el.textContent = 'N = 1';
+        el.setAttribute('aria-hidden', 'true');
       } else {
         el.className = 'cell';
         el.dataset.pos = String(pos);
@@ -199,6 +204,17 @@
     } catch (_) {}
   }
 
+  function setTraining(on) {
+    document.querySelector('.app').classList.toggle('is-training', on);
+  }
+
+  function applyMode(mode) {
+    $('keyVis').hidden = mode === 'auditory';
+    $('keyAud').hidden = mode === 'visual';
+    $('keys').classList.toggle('single', mode !== 'both');
+    $('board').hidden = mode === 'auditory';
+  }
+
   function renderHistory() {
     const sessions = store.sessions;
     const minutes = sessions.reduce((sum, s) => sum + (s.minutes || 0), 0);
@@ -218,10 +234,12 @@
     const blocks = clamp(parseInt($('blocks').value, 10) || 20, 1, 30);
     const stimMs = clamp(parseInt($('stim').value, 10) || 500, 200, 2000);
     const rule = $('rule').value in rules ? $('rule').value : 'errors';
+    const mode = $('mode').value in modes ? $('mode').value : 'both';
     const startN = Math.max(1, Math.floor(store.level) || 1);
 
     session = {
       rule,
+      mode,
       blocks,
       stimMs,
       startN,
@@ -238,17 +256,18 @@
     $('summary').hidden = true;
     $('task').hidden = false;
     $('abort').hidden = false;
+    setTraining(true);
+    applyMode(mode);
     updateRunningStats();
     runBlock();
   }
 
   function runBlock() {
     if (!session) return;
-    currentBlock = generateBlock(session.level);
+    currentBlock = generateBlock(session.level, Math.random, undefined, session.mode);
     currentResponses = currentBlock.targets.map(() => ({ vis: false, aud: false }));
     currentTrial = 0;
     $('trial').textContent = `1/${currentBlock.targets.length}`;
-    $('centerLevel').textContent = `N = ${session.level}`;
     updateRunningStats();
     scheduleTrial();
   }
@@ -264,8 +283,8 @@
     const cell = cells[currentBlock.locations[trial]];
     $('trial').textContent = `${trial + 1}/${currentBlock.targets.length}`;
 
-    cell.classList.add('lit');
-    speak(currentBlock.letters[trial]);
+    if (session.mode !== 'auditory') cell.classList.add('lit');
+    if (session.mode !== 'visual') speak(currentBlock.letters[trial]);
     accepting = true;
 
     stimTimer = setTimeout(() => cell.classList.remove('lit'), session.stimMs);
@@ -279,6 +298,8 @@
 
   function respond(kind) {
     if (!session || !accepting) return;
+    if (kind === 'vis' && session.mode === 'auditory') return;
+    if (kind === 'aud' && session.mode === 'visual') return;
     const response = currentResponses[currentTrial];
     if (!response || response[kind]) return;
     response[kind] = true;
@@ -309,18 +330,26 @@
 
   function modalityRow(label, mod) {
     const pct = Math.round(mod.accuracy * 100);
-    return `<tr><td>${label}</td><td>${mod.hits}</td><td>${mod.misses}</td>` +
-      `<td>${mod.falseAlarms}</td><td>${mod.errors}</td><td>${pct}%</td></tr>`;
+    return `<tr><td>${label}</td><td class="ok">${mod.hits}</td><td>${mod.misses}</td>` +
+      `<td>${mod.falseAlarms}</td><td class="danger">${mod.errors}</td><td>${pct}%</td></tr>`;
+  }
+
+  function modalityRows(mode, stats) {
+    const rows = [];
+    if (mode !== 'auditory') rows.push(modalityRow('Posición (A)', stats.vis));
+    if (mode !== 'visual') rows.push(modalityRow('Letra (L)', stats.aud));
+    return rows.join('');
   }
 
   function showBlockSummary(n, stats, nextN) {
     $('task').hidden = true;
     $('summary').hidden = false;
+    setTraining(false);
     $('summaryTitle').textContent = `Bloque ${session.blocksDone}/${session.blocks} completado`;
     $('summaryBody').innerHTML =
       `<p>Nivel entrenado: <strong>N = ${n}</strong> → siguiente nivel: <strong>N = ${nextN}</strong></p>` +
       `<table><thead><tr><th>Modalidad</th><th>Aciertos</th><th>Omisiones</th><th>Falsas alarmas</th><th>Errores</th><th>Precisión</th></tr></thead>` +
-      `<tbody>${modalityRow('Posición (A)', stats.vis)}${modalityRow('Letra (L)', stats.aud)}</tbody></table>`;
+      `<tbody>${modalityRows(session.mode, stats)}</tbody></table>`;
 
     const more = session.blocksDone < session.blocks;
     const nextBtn = $('next');
@@ -330,6 +359,7 @@
       ? () => {
           $('summary').hidden = true;
           $('task').hidden = false;
+          setTraining(true);
           runBlock();
         }
       : finishSession;
@@ -338,13 +368,15 @@
   }
 
   function sessionSummaryHtml() {
-    const pctVis = Math.round((1 - session.vis.errors / session.trials) * 100);
-    const pctAud = Math.round((1 - session.aud.errors / session.trials) * 100);
+    const total = session.trials;
+    const withAcc = (mod) => ({
+      ...mod,
+      accuracy: total ? (mod.hits + mod.correctRejections) / total : 0,
+    });
     const minutes = Math.max(1, Math.round((Date.now() - session.started) / 60000));
     return `<p>Bloques: <strong>${session.blocksDone}</strong> · Nivel inicial: <strong>N = ${session.startN}</strong> · Mejor N: <strong>${session.maxN}</strong> · Duración: <strong>${minutes} min</strong></p>` +
       `<table><thead><tr><th>Modalidad</th><th>Aciertos</th><th>Omisiones</th><th>Falsas alarmas</th><th>Errores</th><th>Precisión</th></tr></thead>` +
-      `<tbody><tr><td>Posición (A)</td><td>${session.vis.hits}</td><td>${session.vis.misses}</td><td>${session.vis.falseAlarms}</td><td>${session.vis.errors}</td><td>${pctVis}%</td></tr>` +
-      `<tr><td>Letra (L)</td><td>${session.aud.hits}</td><td>${session.aud.misses}</td><td>${session.aud.falseAlarms}</td><td>${session.aud.errors}</td><td>${pctAud}%</td></tr></tbody></table>`;
+      `<tbody>${modalityRows(session.mode, { vis: withAcc(session.vis), aud: withAcc(session.aud) })}</tbody></table>`;
   }
 
   function finishSession() {
@@ -356,6 +388,7 @@
       store.sessions.push({
         date: new Date().toISOString(),
         blocks: done.blocksDone,
+        mode: done.mode,
         startN: done.startN,
         maxN: done.maxN,
         endN: done.level,
@@ -367,6 +400,7 @@
 
     $('task').hidden = true;
     $('summary').hidden = false;
+    setTraining(false);
     $('summaryTitle').textContent = done.blocksDone > 0 ? 'Sesión completada' : 'Sesión detenida';
     $('summaryBody').innerHTML = done.blocksDone > 0
       ? sessionSummaryHtml()
@@ -390,6 +424,7 @@
   }
 
   function showSetup() {
+    setTraining(false);
     $('task').hidden = true;
     $('summary').hidden = true;
     $('abort').hidden = true;

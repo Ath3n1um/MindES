@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Entrenamiento de razonamiento relacional (RRT / SMART)</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../styles.css">
   <style>
     .task-head {
       display: flex;
@@ -24,6 +24,7 @@
     }
     #timer.urgent { color: var(--danger); }
     #progressLabel { margin: 0 0 6px; color: var(--muted); font-size: .88rem; }
+    .app.is-training #progressLabel { display: none; }
     .bar {
       display: flex;
       gap: 3px;
@@ -34,7 +35,7 @@
       flex: 1;
       height: 8px;
       border-radius: 2px;
-      background: #22344d;
+      background: #333333;
       min-width: 2px;
     }
     .bar span.on { background: var(--ok); }
@@ -45,8 +46,7 @@
       align-items: flex-start;
       justify-content: center;
       gap: 6px;
-      background: #0d1624;
-      border: 1px solid var(--border);
+      background: #111111;
       border-radius: 12px;
       padding: 18px 20px;
       margin-bottom: 14px;
@@ -77,16 +77,15 @@
       padding: 16px 10px;
       font-weight: 750;
       font-size: 1.05rem;
-      border-width: 1px;
     }
-    .choice.yes { background: #17553d; border-color: #2d8f69; color: #eafff5; }
-    .choice.no { background: #6b2028; border-color: #b23a46; color: #fff0f0; }
+    .choice.yes { background: #17553d; color: #eafff5; }
+    .choice.no { background: #6b2028; color: #fff0f0; }
     .choice:disabled { opacity: .4; }
   </style>
 </head>
 <body>
   <main class="app">
-    <a class="back" href="index.html">← Inicio</a>
+    <a class="back" href="../index.html">← Inicio</a>
     <header>
       <h1>Entrenamiento de razonamiento relacional</h1>
       <p class="sub">Relational Reasoning Training / SMART: relaciones de igualdad, oposición, más que y menos que entre sílabas sin sentido</p>
@@ -106,7 +105,7 @@
         <li>Durante el entrenamiento hay retroalimentación Correct/Wrong de 1 segundo y un pitido breve en los aciertos. En la prueba no hay retroalimentación.</li>
         <li>Máximo <strong>5 etapas nuevas por día</strong>. El progreso se guarda en este navegador. Cada etapa superada da puntos/tickets (1 punto por etapa 1–10, 2 por 11–20, 3 por 21–30, 4 por 31–40, 5 desde la 41).</li>
         <li><strong>Evaluación RAI:</strong> 55 ensayos, uno por cada etapa, sin retroalimentación; la puntuación es el total de aciertos sobre 55.</li>
-        <li>Cada ensayo tiene un límite de <strong>30 s</strong> por defecto (el temporizador se vuelve rojo en los últimos 10 s); si expira se registra como incorrecto. Los botones YES/NO se colocan aleatoriamente a izquierda/derecha en cada ensayo.</li>
+        <li>Cada ensayo tiene un límite de <strong>30 s</strong> por defecto (el temporizador se resalta en los últimos 10 s); si expira se registra como incorrecto. Los botones YES/NO se colocan aleatoriamente a izquierda/derecha en cada ensayo.</li>
       </ul>
       <div class="fields">
         <label>Modo

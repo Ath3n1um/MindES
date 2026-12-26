@@ -37,6 +37,26 @@ for (const n of [1, 2, 3, 5]) {
   assert.equal(both, 2);
 }
 
+for (const [mode, active, inactive] of [['visual', 'vis', 'aud'], ['auditory', 'aud', 'vis']]) {
+  for (const n of [1, 3]) {
+    const block = generateBlock(n, seeded(n * 131 + active.length), undefined, mode);
+    const count = { vis: 0, aud: 0 };
+    for (let i = 0; i < block.targets.length; i++) {
+      const t = block.targets[i];
+      assert.equal(t[inactive], false, `${mode}: inactive target at ${i}`);
+      if (t[active]) count[active]++;
+      if (i >= n) {
+        const locMatch = block.locations[i] === block.locations[i - n];
+        const audMatch = block.letters[i] === block.letters[i - n];
+        assert.equal(locMatch, t.vis, `${mode}: location target mismatch at ${i}`);
+        assert.equal(audMatch, t.aud, `${mode}: letter target mismatch at ${i}`);
+      }
+    }
+    assert.equal(count[active], 6, `${mode}: expected 6 targets`);
+  }
+}
+assert.throws(() => generateBlock(1, seeded(1), undefined, 'mixed'), /unknown mode/);
+
 const block = {
   targets: [
     { vis: false, aud: false },
