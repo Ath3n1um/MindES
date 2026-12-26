@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrenamiento de razonamiento relacional (RRT / SMART)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1420;
+      --panel: #151f30;
+      --border: #27374f;
+      --text: #e8eef7;
+      --muted: #9db0c8;
+      --accent: #4c9aff;
+      --ok: #4cc38a;
+      --danger: #ff5a5a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 40px;
+    }
+    .app { width: min(720px, 100%); }
+    header h1 { margin: 0 0 4px; font-size: 1.5rem; }
+    .sub { margin: 0 0 18px; color: var(--muted); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stats div {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 0;
+    }
+    .stats span { display: block; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
+    .stats strong { font-size: 1.12rem; overflow-wrap: anywhere; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .fields { display: grid; gap: 12px; margin: 16px 0; }
+    label { display: grid; gap: 4px; color: var(--muted); font-size: .9rem; }
+    select, input {
+      background: #0d1624;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font: inherit;
+      width: 100%;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      background: #1b2a40;
+      color: var(--text);
+    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #06101e; font-weight: 650; width: 100%; }
+    button.ghost { background: transparent; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    button:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+    .hint { color: var(--muted); font-size: .9rem; margin: 12px 0 0; }
+    #history { white-space: pre-line; }
+    ul { margin: 12px 0; padding-left: 20px; }
+    li + li { margin-top: 4px; }
+    .task-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    #taskTitle { margin: 0; font-size: 1.05rem; }
+    #timer {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--text);
+      min-width: 4.2ch;
+      text-align: right;
+    }
+    #timer.urgent { color: var(--danger); }
+    #progressLabel { margin: 0 0 6px; color: var(--muted); font-size: .88rem; }
+    .bar {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 16px;
+      min-height: 8px;
+    }
+    .bar span {
+      flex: 1;
+      height: 8px;
+      border-radius: 2px;
+      background: #22344d;
+      min-width: 2px;
+    }
+    .bar span.on { background: var(--ok); }
+    .stage {
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 6px;
+      background: #0d1624;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .premise {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1.12rem;
+      line-height: 1.45;
+    }
+    .question {
+      margin: 12px 0 0;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.12rem;
+      line-height: 1.45;
+    }
+    .feedback {
+      min-height: 1.5em;
+      margin: 0 0 10px;
+      text-align: center;
+      font-weight: 750;
+      font-size: 1.15rem;
+    }
+    .feedback.ok { color: var(--ok); }
+    .feedback.danger { color: var(--danger); }
+    .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .choice {
+      padding: 16px 10px;
+      font-weight: 750;
+      font-size: 1.05rem;
+      border-width: 1px;
+    }
+    .choice.yes { background: #17553d; border-color: #2d8f69; color: #eafff5; }
+    .choice.no { background: #6b2028; border-color: #b23a46; color: #fff0f0; }
+    .choice:disabled { opacity: .4; }
+    #abort { width: 100%; margin-top: 12px; }
+    #summary .actions { display: grid; gap: 10px; }
+    @media (max-width: 520px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Entrenamiento de razonamiento relacional</h1>
+      <p class="sub">Relational Reasoning Training / SMART: relaciones de igualdad, oposición, más que y menos que entre sílabas sin sentido</p>
+    </header>
+
+    <section class="stats" aria-live="polite">
+      <div><span>Etapa</span><strong id="stageNum">1/55</strong></div>
+      <div><span>Racha</span><strong id="streakStat">—</strong></div>
+      <div><span>Prueba / ítem</span><strong id="testStat">—</strong></div>
+      <div><span>Puntos</span><strong id="pointsStat">0</strong></div>
+    </section>
+
+    <section id="setup" class="panel">
+      <p>Responde en inglés según las pistas relacionales: <strong>same as</strong> (igual que), <strong>opposite to</strong> (opuesto a), <strong>more than</strong> (más que) y <strong>less than</strong> (menos que). Los estímulos son sílabas sin sentido que nunca se repiten.</p>
+      <ul>
+        <li><strong>Entrenamiento:</strong> cada etapa presenta ensayos de un mismo tipo. Consigue <strong>16 aciertos consecutivos</strong> (un fallo reinicia la racha) y después supera una <strong>prueba de 16 ensayos sin retroalimentación</strong>; debes acertar los 16 para pasar de etapa.</li>
+        <li>Durante el entrenamiento hay retroalimentación Correct/Wrong de 1 segundo y un pitido breve en los aciertos. En la prueba no hay retroalimentación.</li>
+        <li>Máximo <strong>5 etapas nuevas por día</strong>. El progreso se guarda en este navegador. Cada etapa superada da puntos/tickets (1 punto por etapa 1–10, 2 por 11–20, 3 por 21–30, 4 por 31–40, 5 desde la 41).</li>
+        <li><strong>Evaluación RAI:</strong> 55 ensayos, uno por cada etapa, sin retroalimentación; la puntuación es el total de aciertos sobre 55.</li>
+        <li>Cada ensayo tiene un límite de <strong>30 s</strong> por defecto (el temporizador se vuelve rojo en los últimos 10 s); si expira se registra como incorrecto. Los botones YES/NO se colocan aleatoriamente a izquierda/derecha en cada ensayo.</li>
+      </ul>
+      <div class="fields">
+        <label>Modo
+          <select id="mode">
+            <option value="training">Entrenamiento SMART (55 etapas)</option>
+            <option value="assessment">Evaluación RAI (55 ensayos)</option>
+          </select>
+        </label>
+        <label>Límite de respuesta por ensayo (segundos)
+          <input id="timeLimit" type="number" min="5" max="60" value="30">
+        </label>
+      </div>
+      <button id="start" class="primary">Comenzar</button>
+      <p class="hint">El progreso diario, los puntos y el historial se guardan en este navegador.</p>
+      <button id="reset" class="ghost" style="margin-top: 8px;">Reiniciar progreso</button>
+      <p id="history" class="hint"></p>
+    </section>
+
+    <section id="task" class="panel" hidden>
+      <div class="task-head">
+        <h2 id="taskTitle"></h2>
+        <div id="timer" aria-live="off">30 s</div>
+      </div>
+      <p id="progressLabel"></p>
+      <div id="progressBar" class="bar" aria-hidden="true"></div>
+      <div id="stage" class="stage" aria-live="polite">
+        <div id="premises"></div>
+        <p id="question" class="question"></p>
+      </div>
+      <p id="feedback" class="feedback" role="status" hidden></p>
+      <div class="keys">
+        <button id="choiceLeft" class="choice" disabled></button>
+        <button id="choiceRight" class="choice" disabled></button>
+      </div>
+      <button id="abort" class="ghost">Abandonar</button>
+    </section>
+
+    <section id="summary" class="panel" hidden>
+      <h2 id="summaryTitle"></h2>
+      <div id="summaryBody"></div>
+      <div class="actions">
+        <button id="next" class="primary"></button>
+        <button id="home" class="ghost" hidden></button>
+      </div>
+    </section>
+  </main>
+  <script src="rrt.js"></script>
+</body>
+</html>
