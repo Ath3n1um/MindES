@@ -6,20 +6,23 @@
   const originals = new WeakMap();
   const originalAria = new WeakMap();
 
+  let current;
+  try {
+    current = global.localStorage.getItem(KEY) === 'pt' ? 'pt' : 'es';
+  } catch (_) {
+    current = 'es';
+  }
+
   function get() {
-    try {
-      return global.localStorage.getItem(KEY) === 'pt' ? 'pt' : 'es';
-    } catch (_) {
-      return 'es';
-    }
+    return current;
   }
 
   function t(es, pt) {
-    return get() === 'pt' ? pt : es;
+    return current === 'pt' ? pt : es;
   }
 
   function apply(root = doc) {
-    const pt = get() === 'pt';
+    const pt = current === 'pt';
     doc.documentElement.lang = pt ? 'pt' : 'es';
     root.querySelectorAll('[data-pt]').forEach((el) => {
       if (!originals.has(el)) originals.set(el, el.innerHTML);
@@ -32,8 +35,9 @@
   }
 
   function toggle() {
+    current = current === 'pt' ? 'es' : 'pt';
     try {
-      global.localStorage.setItem(KEY, get() === 'pt' ? 'es' : 'pt');
+      global.localStorage.setItem(KEY, current);
     } catch (_) {}
     apply();
   }

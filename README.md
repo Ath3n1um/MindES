@@ -33,6 +33,7 @@ El sitio es estático y usa rutas relativas, así que se publica directamente de
 node n-back/n-back.test.js
 node posner/posner.test.js
 node rrt/rrt.test.js
+node lang.test.js
 ```
 
 Cada test imprime `ok` si pasa. No requieren instalar nada.

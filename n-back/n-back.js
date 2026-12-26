@@ -137,10 +137,7 @@
   const $ = (id) => document.getElementById(id);
   const t = (es, pt) => global.I18N.t(es, pt);
   const STORE_KEY = 'nback-v1';
-  const rules = {
-    errors: t('Errores por bloque (<3 sube, >5 baja)', 'Erros por bloco (<3 sobe, >5 desce)'),
-    accuracy: t('Precisión (>90% sube, <70% baja)', 'Precisão (>90% sobe, <70% desce)'),
-  };
+  const rules = new Set(['errors', 'accuracy']);
   const modes = { both: 1, visual: 1, auditory: 1 };
 
   let store = loadStore();
@@ -239,7 +236,7 @@
     if (session) return;
     const blocks = clamp(parseInt($('blocks').value, 10) || 20, 1, 30);
     const stimMs = clamp(parseInt($('stim').value, 10) || 500, 200, 2000);
-    const rule = $('rule').value in rules ? $('rule').value : 'errors';
+    const rule = rules.has($('rule').value) ? $('rule').value : 'errors';
     const mode = $('mode').value in modes ? $('mode').value : 'both';
     const startN = Math.max(1, Math.floor(store.level) || 1);
 
