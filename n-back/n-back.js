@@ -135,8 +135,12 @@
   /* ---------- Browser UI ---------- */
 
   const $ = (id) => document.getElementById(id);
+  const t = (es, pt) => global.I18N.t(es, pt);
   const STORE_KEY = 'nback-v1';
-  const rules = { errors: 'Errores por bloque (<3 sube, >5 baja)', accuracy: 'Precisión (>90% sube, <70% baja)' };
+  const rules = {
+    errors: t('Errores por bloque (<3 sube, >5 baja)', 'Erros por bloco (<3 sobe, >5 desce)'),
+    accuracy: t('Precisión (>90% sube, <70% baja)', 'Precisão (>90% sobe, <70% desce)'),
+  };
   const modes = { both: 1, visual: 1, auditory: 1 };
 
   let store = loadStore();
@@ -198,7 +202,7 @@
     try {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'es-ES';
+      utterance.lang = global.I18N.get() === 'pt' ? 'pt-BR' : 'es-ES';
       utterance.rate = 1.15;
       window.speechSynthesis.speak(utterance);
     } catch (_) {}
@@ -220,8 +224,10 @@
     const minutes = sessions.reduce((sum, s) => sum + (s.minutes || 0), 0);
     const best = sessions.reduce((bestN, s) => Math.max(bestN, s.maxN || 1), store.level || 1);
     $('sessions').textContent = String(sessions.length);
-    $('history').textContent =
-      `Nivel actual: ${store.level} · Sesiones: ${sessions.length} · Minutos entrenados: ${minutes} · Mejor N: ${best}`;
+    $('history').textContent = t(
+      `Nivel actual: ${store.level} · Sesiones: ${sessions.length} · Minutos entrenados: ${minutes} · Mejor N: ${best}`,
+      `Nível atual: ${store.level} · Sessões: ${sessions.length} · Minutos treinados: ${minutes} · Melhor N: ${best}`
+    );
   }
 
   function updateRunningStats() {
@@ -336,8 +342,8 @@
 
   function modalityRows(mode, stats) {
     const rows = [];
-    if (mode !== 'auditory') rows.push(modalityRow('Posición (A)', stats.vis));
-    if (mode !== 'visual') rows.push(modalityRow('Letra (L)', stats.aud));
+    if (mode !== 'auditory') rows.push(modalityRow(t('Posición (A)', 'Posição (A)'), stats.vis));
+    if (mode !== 'visual') rows.push(modalityRow(t('Letra (L)', 'Letra (L)'), stats.aud));
     return rows.join('');
   }
 
@@ -345,16 +351,24 @@
     $('task').hidden = true;
     $('summary').hidden = false;
     setTraining(false);
-    $('summaryTitle').textContent = `Bloque ${session.blocksDone}/${session.blocks} completado`;
+    $('summaryTitle').textContent = t(
+      `Bloque ${session.blocksDone}/${session.blocks} completado`,
+      `Bloco ${session.blocksDone}/${session.blocks} concluído`
+    );
     $('summaryBody').innerHTML =
-      `<p>Nivel entrenado: <strong>N = ${n}</strong> → siguiente nivel: <strong>N = ${nextN}</strong></p>` +
-      `<table><thead><tr><th>Modalidad</th><th>Aciertos</th><th>Omisiones</th><th>Falsas alarmas</th><th>Errores</th><th>Precisión</th></tr></thead>` +
+      t(
+        `<p>Nivel entrenado: <strong>N = ${n}</strong> → siguiente nivel: <strong>N = ${nextN}</strong></p>`,
+        `<p>Nível treinado: <strong>N = ${n}</strong> → próximo nível: <strong>N = ${nextN}</strong></p>`
+      ) +
+      `<table><thead><tr><th>${t('Modalidad', 'Modalidade')}</th><th>${t('Aciertos', 'Acertos')}</th><th>${t('Omisiones', 'Omissões')}</th><th>${t('Falsas alarmas', 'Falsos alarmes')}</th><th>${t('Errores', 'Erros')}</th><th>${t('Precisión', 'Precisão')}</th></tr></thead>` +
       `<tbody>${modalityRows(session.mode, stats)}</tbody></table>`;
 
     const more = session.blocksDone < session.blocks;
     const nextBtn = $('next');
     const stopBtn = $('stop');
-    nextBtn.textContent = more ? `Siguiente bloque (N = ${nextN})` : 'Finalizar sesión';
+    nextBtn.textContent = more
+      ? t(`Siguiente bloque (N = ${nextN})`, `Próximo bloco (N = ${nextN})`)
+      : t('Finalizar sesión', 'Encerrar sessão');
     nextBtn.onclick = more
       ? () => {
           $('summary').hidden = true;
@@ -374,8 +388,11 @@
       accuracy: total ? (mod.hits + mod.correctRejections) / total : 0,
     });
     const minutes = Math.max(1, Math.round((Date.now() - session.started) / 60000));
-    return `<p>Bloques: <strong>${session.blocksDone}</strong> · Nivel inicial: <strong>N = ${session.startN}</strong> · Mejor N: <strong>${session.maxN}</strong> · Duración: <strong>${minutes} min</strong></p>` +
-      `<table><thead><tr><th>Modalidad</th><th>Aciertos</th><th>Omisiones</th><th>Falsas alarmas</th><th>Errores</th><th>Precisión</th></tr></thead>` +
+    return t(
+      `<p>Bloques: <strong>${session.blocksDone}</strong> · Nivel inicial: <strong>N = ${session.startN}</strong> · Mejor N: <strong>${session.maxN}</strong> · Duración: <strong>${minutes} min</strong></p>`,
+      `<p>Blocos: <strong>${session.blocksDone}</strong> · Nível inicial: <strong>N = ${session.startN}</strong> · Melhor N: <strong>${session.maxN}</strong> · Duração: <strong>${minutes} min</strong></p>`
+    ) +
+      `<table><thead><tr><th>${t('Modalidad', 'Modalidade')}</th><th>${t('Aciertos', 'Acertos')}</th><th>${t('Omisiones', 'Omissões')}</th><th>${t('Falsas alarmas', 'Falsos alarmes')}</th><th>${t('Errores', 'Erros')}</th><th>${t('Precisión', 'Precisão')}</th></tr></thead>` +
       `<tbody>${modalityRows(session.mode, { vis: withAcc(session.vis), aud: withAcc(session.aud) })}</tbody></table>`;
   }
 
@@ -401,15 +418,17 @@
     $('task').hidden = true;
     $('summary').hidden = false;
     setTraining(false);
-    $('summaryTitle').textContent = done.blocksDone > 0 ? 'Sesión completada' : 'Sesión detenida';
+    $('summaryTitle').textContent = done.blocksDone > 0
+      ? t('Sesión completada', 'Sessão concluída')
+      : t('Sesión detenida', 'Sessão interrompida');
     $('summaryBody').innerHTML = done.blocksDone > 0
       ? sessionSummaryHtml()
-      : '<p>No se completó ningún bloque.</p>';
+      : t('<p>No se completó ningún bloque.</p>', '<p>Nenhum bloco foi concluído.</p>');
 
     session = null;
     accepting = false;
     $('abort').hidden = true;
-    $('next').textContent = 'Volver al inicio';
+    $('next').textContent = t('Volver al inicio', 'Voltar ao início');
     $('next').onclick = showSetup;
     $('stop').hidden = true;
     renderHistory();

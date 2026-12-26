@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Entrenamiento Posner adaptativo</title>
+  <title data-pt="Treinamento Posner adaptativo">Entrenamiento Posner adaptativo</title>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .stage {
@@ -38,52 +38,52 @@
 </head>
 <body>
   <main class="app">
-    <a class="back" href="../index.html">← Inicio</a>
+    <a class="back" href="../index.html" data-pt="← Início">← Inicio</a>
     <header>
-      <h1>Entrenamiento Posner adaptativo</h1>
-      <p class="sub">Recuperación de información de la memoria a largo plazo con números arábigos y romanos</p>
+      <h1 data-pt="Treinamento Posner adaptativo">Entrenamiento Posner adaptativo</h1>
+      <p class="sub" data-pt="Recuperação de informações da memória de longo prazo com números arábicos e romanos">Recuperación de información de la memoria a largo plazo con números arábigos y romanos</p>
     </header>
 
     <section class="stats" aria-live="polite">
-      <div><span>Nivel</span><strong id="level">1</strong></div>
-      <div><span>Oportunidad</span><strong id="opportunity">—</strong></div>
-      <div><span>Ensayo</span><strong id="trial">—</strong></div>
-      <div><span>Errores</span><strong id="errors">—</strong></div>
+      <div><span data-pt="Nível">Nivel</span><strong id="level">1</strong></div>
+      <div><span data-pt="Oportunidade">Oportunidad</span><strong id="opportunity">—</strong></div>
+      <div><span data-pt="Ensaio">Ensayo</span><strong id="trial">—</strong></div>
+      <div><span data-pt="Erros">Errores</span><strong id="errors">—</strong></div>
     </section>
 
     <section id="setup" class="panel">
-      <p>En cada ensayo verás una regla, una cruz roja de fijación y un par de números. Responde según la regla:</p>
+      <p data-pt="Em cada ensaio você verá uma regra, uma cruz vermelha de fixação e um par de números. Responda conforme a regra:">En cada ensayo verás una regla, una cruz roja de fijación y un par de números. Responde según la regla:</p>
       <ul>
-        <li><strong>J</strong> si el par cumple la regla; <strong>F</strong> si no la cumple.</li>
-        <li><strong>Nivel 1 · Formato físico:</strong> J si ambos son arábigos o ambos son romanos (1 y 9; I y IX); F si mezclan formatos (1 y IX).</li>
-        <li><strong>Nivel 2 · Significado:</strong> J si ambos representan el mismo número (4 y IV); F si no (4 y 3).</li>
+        <li data-pt="<strong>J</strong> se o par cumprir a regra; <strong>F</strong> se não cumprir."><strong>J</strong> si el par cumple la regla; <strong>F</strong> si no la cumple.</li>
+        <li data-pt="<strong>Nível 1 · Formato físico:</strong> J se ambos forem arábicos ou ambos forem romanos (1 e 9; I e IX); F se misturarem formatos (1 e IX)."><strong>Nivel 1 · Formato físico:</strong> J si ambos son arábigos o ambos son romanos (1 y 9; I y IX); F si mezclan formatos (1 y IX).</li>
+        <li data-pt="<strong>Nível 2 · Significado:</strong> J se ambos representarem o mesmo número (4 e IV); F se não (4 e 3)."><strong>Nivel 2 · Significado:</strong> J si ambos representan el mismo número (4 y IV); F si no (4 y 3).</li>
       </ul>
-      <p class="hint">Entrenamiento: 32 ensayos por oportunidad. Con 3 errores o menos subes de nivel; con 4 o más repites (máximo 2 repeticiones; al tercer fallo consecutivo bajas). La exposición va de 1200 ms a 300 ms en 10 niveles. Evaluación: 16 ensayos de práctica y 32 principales con reglas de paridad (niveles 3 y 4).</p>
+      <p class="hint" data-pt="Treinamento: 32 ensaios por oportunidade. Com 3 erros ou menos você sobe de nível; com 4 ou mais você repete (máximo 2 repetições; na terceira falha consecutiva você desce). A exposição vai de 1200 ms a 300 ms em 10 níveis. Avaliação: 16 ensaios de prática e 32 principais com regras de paridade (níveis 3 e 4).">Entrenamiento: 32 ensayos por oportunidad. Con 3 errores o menos subes de nivel; con 4 o más repites (máximo 2 repeticiones; al tercer fallo consecutivo bajas). La exposición va de 1200 ms a 300 ms en 10 niveles. Evaluación: 16 ensayos de práctica y 32 principales con reglas de paridad (niveles 3 y 4).</p>
       <div class="fields">
-        <label>Modo
+        <label><span data-pt="Modo">Modo</span>
           <select id="mode">
-            <option value="training">Entrenamiento adaptativo (niveles 1–2)</option>
-            <option value="evaluation">Evaluación (niveles 3–4)</option>
+            <option value="training" data-pt="Treinamento adaptativo (níveis 1–2)">Entrenamiento adaptativo (niveles 1–2)</option>
+            <option value="evaluation" data-pt="Avaliação (níveis 3–4)">Evaluación (niveles 3–4)</option>
           </select>
         </label>
-        <label id="opportunitiesField">Oportunidades por sesión diaria (entrenamiento)
+        <label id="opportunitiesField"><span data-pt="Oportunidades por sessão diária (treinamento)">Oportunidades por sesión diaria (entrenamiento)</span>
           <input id="opportunities" type="number" min="1" max="20" value="10">
         </label>
       </div>
-      <button id="start" class="primary">Iniciar sesión</button>
-      <p class="hint">El progreso diario y el historial se guardan en este navegador.</p>
-      <button id="reset" class="ghost" style="margin-top: 8px;">Reiniciar progreso</button>
+      <button id="start" class="primary" data-pt="Iniciar sessão">Iniciar sesión</button>
+      <p class="hint" data-pt="O progresso diário e o histórico são salvos neste navegador.">El progreso diario y el historial se guardan en este navegador.</p>
+      <button id="reset" class="ghost" style="margin-top: 8px;" data-pt="Reiniciar progresso">Reiniciar progreso</button>
       <p id="history" class="hint"></p>
     </section>
 
     <section id="task" class="panel" hidden>
       <div id="stage" class="stage" aria-live="polite"></div>
-      <button id="continueBtn" class="primary">Comenzar ensayo (Espacio)</button>
+      <button id="continueBtn" class="primary" data-pt="Começar ensaio (Espaço)">Comenzar ensayo (Espacio)</button>
       <div class="keys">
-        <button id="keyJ" class="key" disabled>J · Cumple</button>
-        <button id="keyF" class="key" disabled>F · No cumple</button>
+        <button id="keyJ" class="key" disabled data-pt="J · Cumpre">J · Cumple</button>
+        <button id="keyF" class="key" disabled data-pt="F · Não cumpre">F · No cumple</button>
       </div>
-      <button id="abort" class="ghost">Abandonar bloque</button>
+      <button id="abort" class="ghost" data-pt="Abandonar bloco">Abandonar bloque</button>
     </section>
 
     <section id="summary" class="panel" hidden>
@@ -95,6 +95,7 @@
       </div>
     </section>
   </main>
+  <script src="../lang.js"></script>
   <script src="posner.js"></script>
 </body>
 </html>

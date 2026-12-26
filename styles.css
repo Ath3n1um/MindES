@@ -105,6 +105,17 @@ li + li { margin-top: 4px; }
 .card p { margin: 0; color: var(--muted); font-size: .92rem; }
 .card .cta { margin-top: auto; padding-top: 8px; color: var(--accent); font-weight: 650; }
 
+.lang {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1;
+  padding: 6px 10px;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.lang:hover { color: var(--text); }
+
 @media (max-width: 520px) {
   .stats { grid-template-columns: repeat(2, 1fr); }
 }

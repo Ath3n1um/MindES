@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Entrenamiento N-back dual</title>
+  <title data-pt="Treinamento N-back dual">Entrenamiento N-back dual</title>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .board {
@@ -37,59 +37,59 @@
 </head>
 <body>
   <main class="app">
-    <a class="back" href="../index.html">← Inicio</a>
+    <a class="back" href="../index.html" data-pt="← Início">← Inicio</a>
     <header>
-      <h1>Entrenamiento N-back dual</h1>
-      <p class="sub">Memoria de trabajo visoespacial y auditiva con dificultad adaptativa</p>
+      <h1 data-pt="Treinamento N-back dual">Entrenamiento N-back dual</h1>
+      <p class="sub" data-pt="Memória de trabalho visuoespacial e auditiva com dificuldade adaptativa">Memoria de trabajo visoespacial y auditiva con dificultad adaptativa</p>
     </header>
 
     <section class="stats" aria-live="polite">
-      <div><span>Nivel</span><strong id="level">1</strong></div>
-      <div><span>Bloque</span><strong id="block">—</strong></div>
-      <div><span>Ensayo</span><strong id="trial">—</strong></div>
-      <div><span>Sesiones</span><strong id="sessions">0</strong></div>
+      <div><span data-pt="Nível">Nivel</span><strong id="level">1</strong></div>
+      <div><span data-pt="Bloco">Bloque</span><strong id="block">—</strong></div>
+      <div><span data-pt="Ensaio">Ensayo</span><strong id="trial">—</strong></div>
+      <div><span data-pt="Sessões">Sesiones</span><strong id="sessions">0</strong></div>
     </section>
 
     <section id="setup" class="panel">
-      <p>En cada ensayo aparecerá un cuadrado en una de 8 posiciones (visual) y/o sonará una letra (auditiva), según la modalidad elegida.</p>
+      <p data-pt="Em cada ensaio aparecerá um quadrado em uma das 8 posições (visual) e/ou soará uma letra (auditiva), conforme a modalidade escolhida.">En cada ensayo aparecerá un cuadrado en una de 8 posiciones (visual) y/o sonará una letra (auditiva), según la modalidad elegida.</p>
       <ul>
-        <li>Pulsa <strong>A</strong> si la <strong>posición</strong> coincide con la de hace N ensayos.</li>
-        <li>Pulsa <strong>L</strong> si la <strong>letra</strong> coincide con la de hace N ensayos.</li>
-        <li>Si coinciden ambas, pulsa las dos teclas. El nivel N se ajusta al terminar cada bloque.</li>
+        <li data-pt="Pressione <strong>A</strong> se a <strong>posição</strong> coincidir com a de N ensaios atrás.">Pulsa <strong>A</strong> si la <strong>posición</strong> coincide con la de hace N ensayos.</li>
+        <li data-pt="Pressione <strong>L</strong> se a <strong>letra</strong> coincidir com a de N ensaios atrás.">Pulsa <strong>L</strong> si la <strong>letra</strong> coincide con la de hace N ensayos.</li>
+        <li data-pt="Se ambas coincidirem, pressione as duas teclas. O nível N é ajustado ao final de cada bloco.">Si coinciden ambas, pulsa las dos teclas. El nivel N se ajusta al terminar cada bloque.</li>
       </ul>
       <div class="fields">
-        <label>Modalidad
+        <label><span data-pt="Modalidade">Modalidad</span>
           <select id="mode">
-            <option value="both">Visual y auditivo</option>
-            <option value="visual">Solo visual</option>
-            <option value="auditory">Solo auditivo</option>
+            <option value="both" data-pt="Visual e auditivo">Visual y auditivo</option>
+            <option value="visual" data-pt="Somente visual">Solo visual</option>
+            <option value="auditory" data-pt="Somente auditivo">Solo auditivo</option>
           </select>
         </label>
-        <label>Regla adaptativa
+        <label><span data-pt="Regra adaptativa">Regla adaptativa</span>
           <select id="rule">
-            <option value="errors">Errores por bloque (&lt;3 sube, &gt;5 baja)</option>
-            <option value="accuracy">Precisión (&gt;90% sube, &lt;70% baja)</option>
+            <option value="errors" data-pt="Erros por bloco (&amp;lt;3 sobe, &amp;gt;5 desce)">Errores por bloque (&lt;3 sube, &gt;5 baja)</option>
+            <option value="accuracy" data-pt="Precisão (&amp;gt;90% sobe, &amp;lt;70% desce)">Precisión (&gt;90% sube, &lt;70% baja)</option>
           </select>
         </label>
-        <label>Bloques por sesión
+        <label><span data-pt="Blocos por sessão">Bloques por sesión</span>
           <input id="blocks" type="number" min="1" max="30" value="20">
         </label>
-        <label>Duración del estímulo (ms)
+        <label><span data-pt="Duração do estímulo (ms)">Duración del estímulo (ms)</span>
           <input id="stim" type="number" min="200" max="2000" step="100" value="500">
         </label>
       </div>
-      <p class="hint">Cada ensayo dura 3 s (estímulo + intervalo). También puedes usar los botones en pantalla.</p>
-      <button id="start" class="primary">Iniciar sesión</button>
+      <p class="hint" data-pt="Cada ensaio dura 3 s (estímulo + intervalo). Você também pode usar os botões na tela.">Cada ensayo dura 3 s (estímulo + intervalo). También puedes usar los botones en pantalla.</p>
+      <button id="start" class="primary" data-pt="Iniciar sessão">Iniciar sesión</button>
       <p id="history" class="hint"></p>
     </section>
 
     <section id="task" class="panel" hidden>
-      <div id="board" class="board" role="img" aria-label="Tablero de 8 posiciones"></div>
+      <div id="board" class="board" role="img" aria-label="Tablero de 8 posiciones" data-pt-aria="Tabuleiro de 8 posições"></div>
       <div id="keys" class="keys">
-        <button id="keyVis" class="key">A · Posición</button>
-        <button id="keyAud" class="key">L · Letra</button>
+        <button id="keyVis" class="key" data-pt="A · Posição">A · Posición</button>
+        <button id="keyAud" class="key" data-pt="L · Letra">L · Letra</button>
       </div>
-      <button id="abort" class="ghost">Terminar sesión</button>
+      <button id="abort" class="ghost" data-pt="Encerrar sessão">Terminar sesión</button>
     </section>
 
     <section id="summary" class="panel" hidden>
@@ -101,6 +101,7 @@
       </div>
     </section>
   </main>
+  <script src="../lang.js"></script>
   <script src="n-back.js"></script>
 </body>
 </html>

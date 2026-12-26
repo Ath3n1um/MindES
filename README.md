@@ -4,7 +4,8 @@ Herramientas de entrenamiento cognitivo en HTML, CSS y JavaScript sin dependenci
 
 ## Estructura
 
-- `index.html`: dashboard con enlaces a las tres herramientas.
+- `index.html`: dashboard con enlaces a las tres herramientas y botón ES/PT.
+- `lang.js`: traducción de la interfaz al portugués mediante atributos `data-pt` y `localStorage` (`lang`).
 - `styles.css`: tema oscuro y componentes compartidos (paleta, panel, estadísticas, botones, tarjetas).
 - `n-back/`: entrenamiento N-back dual adaptativo (`n-back.html`, `n-back.js`, `n-back.test.js`).
 - `posner/`: entrenamiento Posner adaptativo (`posner.html`, `posner.js`, `posner.test.js`).
@@ -38,7 +39,7 @@ Cada test imprime `ok` si pasa. No requieren instalar nada.
 
 ## Convenciones para cambios
 
-- Interfaz en español; las instrucciones de tareas que lo requieran pueden mostrar los estímulos originales del estudio.
+- Interfaz en español y portugués (botón ES/PT en el dashboard); las instrucciones de tareas que lo requieran pueden mostrar los estímulos originales del estudio.
 - No añadir dependencias ni paso de compilación sin necesidad.
 - Mantener las claves de `localStorage` existentes (`rrt-v1`, `posner-v1`, etc.) para no perder progreso.
 - Actualizar `DONE.md` cuando se integren funciones de nuevos estudios.
