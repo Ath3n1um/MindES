@@ -16,6 +16,16 @@ Cada herramienta mantiene su propio CSS específico dentro del HTML y comparte `
 
 Abrir `index.html` en un navegador moderno.
 
+## GitHub Pages
+
+El sitio es estático y usa rutas relativas, así que se publica directamente desde la raíz de `main`:
+
+1. En GitHub: `Settings` → `Pages`.
+2. En `Build and deployment`: `Deploy from a branch`, rama `main`, carpeta `/ (root)`.
+3. Guardar. Queda en `https://<usuario>.github.io/<repo>/`.
+
+`.nojekyll` evita el procesamiento de Jekyll.
+
 ## Tests
 
 ```sh
