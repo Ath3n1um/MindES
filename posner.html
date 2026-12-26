@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrenamiento Posner adaptativo</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1420;
+      --panel: #151f30;
+      --border: #27374f;
+      --text: #e8eef7;
+      --muted: #9db0c8;
+      --accent: #4c9aff;
+      --ok: #4cc38a;
+      --danger: #ff5a5a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 40px;
+    }
+    .app { width: min(720px, 100%); }
+    header h1 { margin: 0 0 4px; font-size: 1.6rem; }
+    .sub { margin: 0 0 18px; color: var(--muted); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stats div {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-width: 0;
+    }
+    .stats span { display: block; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
+    .stats strong { font-size: 1.15rem; overflow-wrap: anywhere; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .fields { display: grid; gap: 12px; margin: 16px 0; }
+    label { display: grid; gap: 4px; color: var(--muted); font-size: .9rem; }
+    select, input {
+      background: #0d1624;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font: inherit;
+      width: 100%;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      background: #1b2a40;
+      color: var(--text);
+    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #06101e; font-weight: 650; width: 100%; }
+    button.ghost { background: transparent; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    button:focus-visible { outline: 2px solid var(--ok); outline-offset: 2px; }
+    .hint { color: var(--muted); font-size: .9rem; margin: 12px 0 0; }
+    #history { white-space: pre-line; }
+    ul { margin: 12px 0; padding-left: 20px; }
+    li + li { margin-top: 4px; }
+    .stage {
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      background: #0d1624;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .rule-tag { color: var(--accent); font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+    .rule-detail { margin: 0; font-size: 1.08rem; max-width: 540px; }
+    .fixation { color: var(--danger); font-size: 4.5rem; font-weight: 700; line-height: 1; }
+    .pair {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 5vw, 40px);
+      font-size: clamp(3rem, 13vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .pair .sep { color: var(--muted); font-size: .55em; }
+    #continueBtn { margin-bottom: 12px; }
+    .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .key { padding: 16px 10px; font-weight: 650; }
+    .key.pressed { background: var(--accent); color: #06101e; border-color: var(--accent); }
+    #abort { width: 100%; margin-top: 12px; }
+    #summary .actions { display: grid; gap: 10px; }
+    @media (max-width: 520px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Entrenamiento Posner adaptativo</h1>
+      <p class="sub">Recuperación de información de la memoria a largo plazo con números arábigos y chinos</p>
+    </header>
+
+    <section class="stats" aria-live="polite">
+      <div><span>Nivel</span><strong id="level">1</strong></div>
+      <div><span>Oportunidad</span><strong id="opportunity">—</strong></div>
+      <div><span>Ensayo</span><strong id="trial">—</strong></div>
+      <div><span>Errores</span><strong id="errors">—</strong></div>
+    </section>
+
+    <section id="setup" class="panel">
+      <p>En cada ensayo verás una regla, una cruz roja de fijación y un par de números. Responde según la regla:</p>
+      <ul>
+        <li><strong>J</strong> si el par cumple la regla; <strong>F</strong> si no la cumple.</li>
+        <li><strong>Nivel 1 · Formato físico:</strong> J si ambos son arábigos o ambos son chinos (1 y 9; 一 y 九); F si mezclan formatos (1 y 九).</li>
+        <li><strong>Nivel 2 · Significado:</strong> J si ambos representan el mismo número (4 y 四); F si no (4 y 3).</li>
+      </ul>
+      <p class="hint">Entrenamiento: 32 ensayos por oportunidad. Con 3 errores o menos subes de nivel; con 4 o más repites (máximo 2 repeticiones; al tercer fallo consecutivo bajas). La exposición va de 1200 ms a 300 ms en 10 niveles. Evaluación: 16 ensayos de práctica y 32 principales con reglas de paridad (niveles 3 y 4).</p>
+      <div class="fields">
+        <label>Modo
+          <select id="mode">
+            <option value="training">Entrenamiento adaptativo (niveles 1–2)</option>
+            <option value="evaluation">Evaluación (niveles 3–4)</option>
+          </select>
+        </label>
+        <label id="opportunitiesField">Oportunidades por sesión diaria (entrenamiento)
+          <input id="opportunities" type="number" min="1" max="20" value="10">
+        </label>
+      </div>
+      <button id="start" class="primary">Iniciar sesión</button>
+      <p class="hint">El progreso diario y el historial se guardan en este navegador.</p>
+      <button id="reset" class="ghost" style="margin-top: 8px;">Reiniciar progreso</button>
+      <p id="history" class="hint"></p>
+    </section>
+
+    <section id="task" class="panel" hidden>
+      <div id="stage" class="stage" aria-live="polite"></div>
+      <button id="continueBtn" class="primary">Comenzar ensayo (Espacio)</button>
+      <div class="keys">
+        <button id="keyJ" class="key" disabled>J · Cumple</button>
+        <button id="keyF" class="key" disabled>F · No cumple</button>
+      </div>
+      <p id="taskHint" class="hint"></p>
+      <button id="abort" class="ghost">Abandonar bloque</button>
+    </section>
+
+    <section id="summary" class="panel" hidden>
+      <h2 id="summaryTitle"></h2>
+      <div id="summaryBody"></div>
+      <div class="actions">
+        <button id="next" class="primary"></button>
+        <button id="home" class="ghost" hidden></button>
+      </div>
+    </section>
+  </main>
+  <script src="posner.js"></script>
+</body>
+</html>
