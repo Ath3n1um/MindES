@@ -1,10 +1,10 @@
 const assert = require('node:assert/strict');
 const { KEYS, build } = require('./stats.js');
 
-assert.deepEqual(KEYS, { nback: 'nback-v1', posner: 'posner-v1', rrt: 'rrt-v1' });
+assert.deepEqual(KEYS, { nback: 'nback-v1', posner: 'posner-v1', rrt: 'rrt-v1', cct: 'cct-v1' });
 
 const empty = build(null);
-assert.deepEqual(empty.map((t) => t.id), ['nback', 'posner', 'rrt']);
+assert.deepEqual(empty.map((t) => t.id), ['nback', 'posner', 'rrt', 'cct']);
 assert.equal(empty[0].level, 1);
 assert.equal(empty[0].accuracy, null);
 assert.equal(empty[0].time, null);
@@ -12,6 +12,9 @@ assert.equal(empty[0].trend, null);
 assert.deepEqual(empty[0].series, []);
 assert.equal(empty[1].time, null);
 assert.equal(empty[2].points, 0);
+assert.equal(empty[3].isi, 3000);
+assert.equal(empty[3].accuracy, null);
+assert.equal(empty[3].time, null);
 
 const summary = build({
   nback: {
@@ -39,9 +42,17 @@ const summary = build({
     ],
     assessments: [{ date: '2026-01-03T10:00:00.000Z', accuracy: 0.65, minutes: 11 }],
   },
+  cct: {
+    isi: 2600,
+    sessions: [
+      { date: '2026-01-01T10:00:00.000Z', medianIsi: 2800, accuracy: 0.7, minutes: 14 },
+      { date: '2026-01-02T10:00:00.000Z', medianIsi: 2600, accuracy: 0.8, minutes: 15 },
+    ],
+    evaluations: [{ date: '2026-01-03T10:00:00.000Z', accuracy: 0.65, minutes: 7 }],
+  },
 });
 
-const [nback, posner, rrt] = summary;
+const [nback, posner, rrt, cct] = summary;
 assert.equal(nback.level, 3);
 assert.equal(nback.best, 3);
 assert.equal(nback.accuracy, 0.9);
@@ -64,6 +75,15 @@ assert.equal(rrt.time, 41);
 assert.equal(rrt.trend, 2);
 assert.equal(rrt.points, 21);
 assert.equal(rrt.series.length, 2);
+
+assert.equal(cct.isi, 2600);
+assert.equal(cct.level, 2600);
+assert.equal(cct.accuracy, 0.8);
+assert.equal(cct.time, 36);
+assert.equal(cct.trend, 10);
+assert.equal(cct.sessions, 2);
+assert.equal(cct.evaluations, 1);
+assert.deepEqual(cct.series.map((p) => p.value), [70, 80]);
 
 // Old records without minutes show no time instead of zero, and null data stays missing.
 const old = build({

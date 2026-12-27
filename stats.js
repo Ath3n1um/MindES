@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  const KEYS = { nback: 'nback-v1', posner: 'posner-v1', rrt: 'rrt-v1' };
+  const KEYS = { nback: 'nback-v1', posner: 'posner-v1', rrt: 'rrt-v1', cct: 'cct-v1' };
   // Keep in sync with DIFFICULTY_MS in posner/posner.js.
   const POSNER_MS = [1200, 1100, 1000, 900, 800, 700, 600, 500, 400, 300];
   // Keep in sync with STAGE_COUNT in rrt/rrt.js.
@@ -111,9 +111,29 @@
     };
   }
 
+  function buildCct(raw) {
+    const data = raw && typeof raw === 'object' ? raw : {};
+    const sessions = list(data.sessions);
+    const evaluations = list(data.evaluations);
+    const isi = Math.min(5000, Math.max(500, Math.round(num(data.isi, 3000) / 100) * 100));
+    const latest = last(sessions);
+    const accuracies = sessions.map((s) => Math.round(num(s.accuracy, 0) * 100));
+    return {
+      id: 'cct',
+      level: isi,
+      isi,
+      accuracy: accuracyOf(latest),
+      time: timeOf(sessions.concat(evaluations)),
+      trend: trendOf(accuracies),
+      sessions: sessions.length,
+      evaluations: evaluations.length,
+      series: seriesOf(sessions, (s) => Math.round(num(s.accuracy, 0) * 100)),
+    };
+  }
+
   function build(raw) {
     const data = raw && typeof raw === 'object' ? raw : {};
-    return [buildNback(data.nback), buildPosner(data.posner), buildRrt(data.rrt)];
+    return [buildNback(data.nback), buildPosner(data.posner), buildRrt(data.rrt), buildCct(data.cct)];
   }
 
   const api = { KEYS, build };
@@ -182,33 +202,42 @@
   function toolHtml(tool) {
     const isNback = tool.id === 'nback';
     const isPosner = tool.id === 'posner';
+    const isCct = tool.id === 'cct';
     const name = isNback
       ? t('N-back dual', 'N-back dual')
       : isPosner
         ? t('Posner adaptativo', 'Posner adaptativo')
-        : t('Razonamiento relacional (RRT / SMART)', 'Raciocínio relacional (RRT / SMART)');
+        : isCct
+          ? t('aPASAT (control cognitivo)', 'aPASAT (controle cognitivo)')
+          : t('Razonamiento relacional (RRT / SMART)', 'Raciocínio relacional (RRT / SMART)');
     const levelText = isNback
       ? `N = ${tool.level}`
       : isPosner
         ? `${tool.level} · ${tool.ms} ms`
-        : `${tool.level}/${tool.maxLevel}${tool.completed ? ' ✓' : ''}`;
+        : isCct
+          ? `ISI ${tool.isi} ms`
+          : `${tool.level}/${tool.maxLevel}${tool.completed ? ' ✓' : ''}`;
     const metrics = [
       metric(t('Tiempo', 'Tempo'), minutes(tool.time)),
       metric(t('Precisión', 'Precisão'), pct(tool.accuracy)),
       metric(t('Nivel', 'Nível'), esc(levelText)),
       metric(t('Tendencia', 'Tendência'), trendHtml(tool.trend)),
-      metric(isPosner ? t('Evaluaciones', 'Avaliações') : t('Sesiones', 'Sessões'), String(isPosner ? tool.evaluations : tool.sessions)),
+      metric(isPosner || isCct ? t('Evaluaciones', 'Avaliações') : t('Sesiones', 'Sessões'), String(isPosner || isCct ? tool.evaluations : tool.sessions)),
       isNback
         ? metric(t('Mejor N', 'Melhor N'), String(tool.best))
         : isPosner
           ? metric(t('Mejor nivel', 'Melhor nível'), String(tool.best))
-          : metric(t('Puntos', 'Pontos'), String(tool.points)),
+          : isCct
+            ? metric(t('Sesiones', 'Sessões'), String(tool.sessions))
+            : metric(t('Puntos', 'Pontos'), String(tool.points)),
     ].join('');
     const chartLabel = isNback
       ? t('Progreso de nivel N-back', 'Progresso de nível N-back')
       : isPosner
         ? t('Progreso de nivel Posner', 'Progresso de nível Posner')
-        : t('Progreso de etapa RRT', 'Progresso de etapa RRT');
+        : isCct
+          ? t('Precisión por sesión aPASAT', 'Precisão por sessão aPASAT')
+          : t('Progreso de etapa RRT', 'Progresso de etapa RRT');
     return `<section class="panel tool">
       <h2>${esc(name)}</h2>
       <div class="metrics">${metrics}</div>
@@ -221,6 +250,7 @@
       nback: read(KEYS.nback),
       posner: read(KEYS.posner),
       rrt: read(KEYS.rrt),
+      cct: read(KEYS.cct),
     };
     const tools = build(raw);
     doc.getElementById('tools').innerHTML = tools.map(toolHtml).join('');
