@@ -151,6 +151,7 @@
   let ctx = null;
   let runId = 0;
   let timers = [];
+  let pendingTens = false;
 
   function freshStore() {
     return { isi: DEFAULT_ISI, sessions: [], evaluations: [] };
@@ -337,6 +338,7 @@
     const digit = ctx.sequence[ctx.digitIndex];
     ctx.answered = false;
     ctx.expected = ctx.digitIndex > 0 ? ctx.sequence[ctx.digitIndex - 1] + digit : null;
+    pendingTens = false;
     ctx.currentInterval = ctx.mode === 'training' ? ctx.adapt.isi : block.isi;
     setResponsesEnabled(ctx.expected != null);
 
@@ -372,6 +374,7 @@
 
   function respond(value) {
     if (!ctx || ctx.phase !== 'running' || ctx.answered || ctx.expected == null) return;
+    pendingTens = false;
     ctx.answered = true;
     ctx.responses[ctx.digitIndex] = value;
     const correct = value === ctx.expected;
@@ -598,6 +601,16 @@
       if (!ctx || ctx.phase !== 'running' || ctx.answered || ctx.expected == null) return;
       if (event.target && event.target.matches && event.target.matches('input, select, textarea')) return;
       const key = event.key.toLowerCase();
+      if (pendingTens && /^[0-8]$/.test(key)) {
+        event.preventDefault();
+        respond(10 + Number(key));
+        return;
+      }
+      pendingTens = key === '1';
+      if (pendingTens) {
+        event.preventDefault();
+        return;
+      }
       const value = /^[2-9]$/.test(key)
         ? Number(key)
         : /^[a-i]$/.test(key) ? key.charCodeAt(0) - 'a'.charCodeAt(0) + 10 : null;
