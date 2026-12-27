@@ -3,41 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-pt="Treinamento cognitivo">Entrenamiento cognitivo</title>
+  <title data-pt="Treinamento cognitivo" data-en="Cognitive training">Entrenamiento cognitivo</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="app">
     <header>
-      <h1 data-pt="Treinamento cognitivo">Entrenamiento cognitivo</h1>
-      <p class="sub" data-pt="Escolha uma ferramenta para começar a treinar. O progresso de cada uma fica salvo neste navegador.">Elige una herramienta para empezar a entrenar. El progreso de cada una se guarda en este navegador.</p>
+      <h1 data-pt="Treinamento cognitivo" data-en="Cognitive training">Entrenamiento cognitivo</h1>
+      <p class="sub" data-pt="Escolha uma ferramenta para começar a treinar. O progresso de cada uma fica salvo neste navegador." data-en="Choose a tool to start training. Each tool's progress is saved in this browser.">Elige una herramienta para empezar a entrenar. El progreso de cada una se guarda en este navegador.</p>
     </header>
 
     <section class="cards">
       <a class="card" href="n-back/n-back.html">
-        <h2 data-pt="N-back dual">N-back dual</h2>
-        <p data-pt="Memória de trabalho visuoespacial e auditiva com dificuldade adaptativa.">Memoria de trabajo visoespacial y auditiva con dificultad adaptativa.</p>
-        <span class="cta" data-pt="Treinar →">Entrenar →</span>
+        <h2 data-pt="N-back dual" data-en="Dual N-back">N-back dual</h2>
+        <p data-pt="Memória de trabalho visuoespacial e auditiva com dificuldade adaptativa." data-en="Visuospatial and auditory working memory with adaptive difficulty.">Memoria de trabajo visoespacial y auditiva con dificultad adaptativa.</p>
+        <span class="cta" data-pt="Treinar →" data-en="Train →">Entrenar →</span>
       </a>
       <a class="card" href="posner/posner.html">
-        <h2 data-pt="Posner adaptativo">Posner adaptativo</h2>
-        <p data-pt="Recuperação de informações da memória de longo prazo com números arábicos e romanos.">Recuperación de información de la memoria a largo plazo con números arábigos y romanos.</p>
-        <span class="cta" data-pt="Treinar →">Entrenar →</span>
+        <h2 data-pt="Posner adaptativo" data-en="Adaptive Posner">Posner adaptativo</h2>
+        <p data-pt="Recuperação de informações da memória de longo prazo com números arábicos e romanos." data-en="Long-term memory retrieval with Arabic and Roman numerals.">Recuperación de información de la memoria a largo plazo con números arábigos y romanos.</p>
+        <span class="cta" data-pt="Treinar →" data-en="Train →">Entrenar →</span>
       </a>
       <a class="card" href="rrt/rrt.html">
-        <h2 data-pt="Raciocínio relacional (RRT / SMART)">Razonamiento relacional (RRT / SMART)</h2>
-        <p data-pt="55 etapas de relações de igualdade, oposição, maior que e menor que, além da avaliação RAI.">55 etapas de relaciones de igualdad, oposición, más que y menos que, más evaluación RAI.</p>
-        <span class="cta" data-pt="Treinar →">Entrenar →</span>
+        <h2 data-pt="Raciocínio relacional (RRT / SMART)" data-en="Relational reasoning (RRT / SMART)">Razonamiento relacional (RRT / SMART)</h2>
+        <p data-pt="55 etapas de relações de igualdade, oposição, maior que e menor que, além da avaliação RAI." data-en="55 stages of same, opposite, more-than and less-than relations, plus the RAI assessment.">55 etapas de relaciones de igualdad, oposición, más que y menos que, más evaluación RAI.</p>
+        <span class="cta" data-pt="Treinar →" data-en="Train →">Entrenar →</span>
       </a>
       <a class="card" href="cct/cct.html">
-        <h2 data-pt="aPASAT (controle cognitivo)">aPASAT (control cognitivo)</h2>
-        <p data-pt="Adição serial auditiva adaptativa de dígitos com avaliação PASAT de calibração.">Suma serial auditiva adaptativa de dígitos con evaluación PASAT de calibración.</p>
-        <span class="cta" data-pt="Treinar →">Entrenar →</span>
+        <h2 data-pt="aPASAT (controle cognitivo)" data-en="aPASAT (cognitive control)">aPASAT (control cognitivo)</h2>
+        <p data-pt="Adição serial auditiva adaptativa de dígitos com avaliação PASAT de calibração." data-en="Adaptive auditory serial addition of digits with PASAT calibration assessment.">Suma serial auditiva adaptativa de dígitos con evaluación PASAT de calibración.</p>
+        <span class="cta" data-pt="Treinar →" data-en="Train →">Entrenar →</span>
       </a>
       <a class="card" href="stats.html">
-        <h2 data-pt="Estatísticas">Estadísticas</h2>
-        <p data-pt="Tempo, precisão, nível e progresso de cada ferramenta.">Tiempo, precisión, nivel y progreso de cada herramienta.</p>
-        <span class="cta" data-pt="Ver progresso →">Ver progreso →</span>
+        <h2 data-pt="Estatísticas" data-en="Statistics">Estadísticas</h2>
+        <p data-pt="Tempo, precisão, nível e progresso de cada ferramenta." data-en="Time, accuracy, level and progress for each tool.">Tiempo, precisión, nivel y progreso de cada herramienta.</p>
+        <span class="cta" data-pt="Ver progresso →" data-en="View progress →">Ver progreso →</span>
       </a>
     </section>
   </main>
@@ -46,9 +46,13 @@
   <script>
     const langBtn = document.getElementById('lang');
     function renderLang() {
-      const pt = I18N.get() === 'pt';
-      langBtn.textContent = pt ? 'ES' : 'PT';
-      langBtn.setAttribute('aria-label', pt ? 'Mudar para espanhol' : 'Cambiar a portugués');
+      const lang = I18N.get();
+      langBtn.textContent = { es: 'PT', pt: 'EN', en: 'ES' }[lang];
+      langBtn.setAttribute('aria-label', {
+        es: 'Cambiar a portugués',
+        pt: 'Mudar para inglês',
+        en: 'Switch to Spanish',
+      }[lang]);
     }
     langBtn.addEventListener('click', () => {
       I18N.toggle();

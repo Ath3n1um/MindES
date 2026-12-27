@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title data-pt="Treinamento N-back dual">Entrenamiento N-back dual</title>
+  <title data-pt="Treinamento N-back dual" data-en="Dual N-back training">Entrenamiento N-back dual</title>
   <link rel="stylesheet" href="../styles.css">
   <style>
     .board {
@@ -31,65 +31,65 @@
     }
     .keys.single { grid-template-columns: 1fr; }
     table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: .92rem; }
-    th, td { text-align: left; padding: 6px 8px; }
+    th, td { text-align: center; padding: 6px 8px; }
     th { color: var(--muted); font-weight: 600; }
   </style>
 </head>
 <body>
   <main class="app">
-    <a class="back" href="../index.html" data-pt="← Início">← Inicio</a>
+    <a class="back" href="../index.html" data-pt="← Início" data-en="← Home">← Inicio</a>
     <header>
-      <h1 data-pt="Treinamento N-back dual">Entrenamiento N-back dual</h1>
-      <p class="sub" data-pt="Memória de trabalho visuoespacial e auditiva com dificuldade adaptativa">Memoria de trabajo visoespacial y auditiva con dificultad adaptativa</p>
+      <h1 data-pt="Treinamento N-back dual" data-en="Dual N-back training">Entrenamiento N-back dual</h1>
+      <p class="sub" data-pt="Memória de trabalho visuoespacial e auditiva com dificuldade adaptativa" data-en="Visuospatial and auditory working memory with adaptive difficulty">Memoria de trabajo visoespacial y auditiva con dificultad adaptativa</p>
     </header>
 
     <section class="stats" aria-live="polite">
-      <div><span data-pt="Nível">Nivel</span><strong id="level">1</strong></div>
-      <div><span data-pt="Bloco">Bloque</span><strong id="block">—</strong></div>
-      <div><span data-pt="Ensaio">Ensayo</span><strong id="trial">—</strong></div>
-      <div><span data-pt="Sessões">Sesiones</span><strong id="sessions">0</strong></div>
+      <div><span data-pt="Nível" data-en="Level">Nivel</span><strong id="level">1</strong></div>
+      <div><span data-pt="Bloco" data-en="Block">Bloque</span><strong id="block">—</strong></div>
+      <div><span data-pt="Ensaio" data-en="Trial">Ensayo</span><strong id="trial">—</strong></div>
+      <div><span data-pt="Sessões" data-en="Sessions">Sesiones</span><strong id="sessions">0</strong></div>
     </section>
 
     <section id="setup" class="panel">
-      <p data-pt="Em cada ensaio aparecerá um quadrado em uma das 8 posições (visual) e/ou soará uma letra (auditiva), conforme a modalidade escolhida.">En cada ensayo aparecerá un cuadrado en una de 8 posiciones (visual) y/o sonará una letra (auditiva), según la modalidad elegida.</p>
+      <p data-pt="Em cada ensaio aparecerá um quadrado em uma das 8 posições (visual) e/ou soará uma letra (auditiva), conforme a modalidade escolhida." data-en="On each trial a square will appear in one of 8 positions (visual) and/or a letter will sound (auditory), depending on the selected modality.">En cada ensayo aparecerá un cuadrado en una de 8 posiciones (visual) y/o sonará una letra (auditiva), según la modalidad elegida.</p>
       <ul>
-        <li data-pt="Pressione <strong>A</strong> se a <strong>posição</strong> coincidir com a de N ensaios atrás.">Pulsa <strong>A</strong> si la <strong>posición</strong> coincide con la de hace N ensayos.</li>
-        <li data-pt="Pressione <strong>L</strong> se a <strong>letra</strong> coincidir com a de N ensaios atrás.">Pulsa <strong>L</strong> si la <strong>letra</strong> coincide con la de hace N ensayos.</li>
-        <li data-pt="Se ambas coincidirem, pressione as duas teclas. O nível N é ajustado ao final de cada bloco.">Si coinciden ambas, pulsa las dos teclas. El nivel N se ajusta al terminar cada bloque.</li>
+        <li data-pt="Pressione <strong>A</strong> se a <strong>posição</strong> coincidir com a de N ensaios atrás." data-en="Press <strong>A</strong> if the <strong>position</strong> matches the one from N trials ago.">Pulsa <strong>A</strong> si la <strong>posición</strong> coincide con la de hace N ensayos.</li>
+        <li data-pt="Pressione <strong>L</strong> se a <strong>letra</strong> coincidir com a de N ensaios atrás." data-en="Press <strong>L</strong> if the <strong>letter</strong> matches the one from N trials ago.">Pulsa <strong>L</strong> si la <strong>letra</strong> coincide con la de hace N ensayos.</li>
+        <li data-pt="Se ambas coincidirem, pressione as duas teclas. O nível N é ajustado ao final de cada bloco." data-en="If both match, press both keys. The N level is adjusted at the end of each block.">Si coinciden ambas, pulsa las dos teclas. El nivel N se ajusta al terminar cada bloque.</li>
       </ul>
       <div class="fields">
-        <label><span data-pt="Modalidade">Modalidad</span>
+        <label><span data-pt="Modalidade" data-en="Modality">Modalidad</span>
           <select id="mode">
-            <option value="both" data-pt="Visual e auditivo">Visual y auditivo</option>
-            <option value="visual" data-pt="Somente visual">Solo visual</option>
-            <option value="auditory" data-pt="Somente auditivo">Solo auditivo</option>
+            <option value="both" data-pt="Visual e auditivo" data-en="Visual and auditory">Visual y auditivo</option>
+            <option value="visual" data-pt="Somente visual" data-en="Visual only">Solo visual</option>
+            <option value="auditory" data-pt="Somente auditivo" data-en="Auditory only">Solo auditivo</option>
           </select>
         </label>
-        <label><span data-pt="Regra adaptativa">Regla adaptativa</span>
+        <label><span data-pt="Regra adaptativa" data-en="Adaptive rule">Regla adaptativa</span>
           <select id="rule">
-            <option value="errors" data-pt="Erros por bloco (&amp;lt;3 sobe, &amp;gt;5 desce)">Errores por bloque (&lt;3 sube, &gt;5 baja)</option>
-            <option value="accuracy" data-pt="Precisão (&amp;gt;90% sobe, &amp;lt;70% desce)">Precisión (&gt;90% sube, &lt;70% baja)</option>
+            <option value="errors" data-pt="Erros por bloco (&amp;lt;3 sobe, &amp;gt;5 desce)" data-en="Errors per block (&lt;3 go up, &gt;5 go down)">Errores por bloque (&lt;3 sube, &gt;5 baja)</option>
+            <option value="accuracy" data-pt="Precisão (&amp;gt;90% sobe, &amp;lt;70% desce)" data-en="Accuracy (&gt;90% go up, &lt;70% go down)">Precisión (&gt;90% sube, &lt;70% baja)</option>
           </select>
         </label>
-        <label><span data-pt="Blocos por sessão">Bloques por sesión</span>
+        <label><span data-pt="Blocos por sessão" data-en="Blocks per session">Bloques por sesión</span>
           <input id="blocks" type="number" min="1" max="30" value="20">
         </label>
-        <label><span data-pt="Duração do estímulo (ms)">Duración del estímulo (ms)</span>
+        <label><span data-pt="Duração do estímulo (ms)" data-en="Stimulus duration (ms)">Duración del estímulo (ms)</span>
           <input id="stim" type="number" min="200" max="2000" step="100" value="500">
         </label>
       </div>
-      <p class="hint" data-pt="Cada ensaio dura 3 s (estímulo + intervalo). Você também pode usar os botões na tela.">Cada ensayo dura 3 s (estímulo + intervalo). También puedes usar los botones en pantalla.</p>
-      <button id="start" class="primary" data-pt="Iniciar sessão">Iniciar sesión</button>
+      <p class="hint" data-pt="Cada ensaio dura 3 s (estímulo + intervalo). Você também pode usar os botões na tela." data-en="Each trial lasts 3 s (stimulus + interval). You can also use the on-screen buttons.">Cada ensayo dura 3 s (estímulo + intervalo). También puedes usar los botones en pantalla.</p>
+      <button id="start" class="primary" data-pt="Iniciar sessão" data-en="Start session">Iniciar sesión</button>
       <p id="history" class="hint"></p>
     </section>
 
     <section id="task" class="panel" hidden>
-      <div id="board" class="board" role="img" aria-label="Tablero de 8 posiciones" data-pt-aria="Tabuleiro de 8 posições"></div>
+      <div id="board" class="board" role="img" aria-label="Tablero de 8 posiciones" data-pt-aria="Tabuleiro de 8 posições" data-en-aria="Board of 8 positions"></div>
       <div id="keys" class="keys">
-        <button id="keyVis" class="key" data-pt="A · Posição">A · Posición</button>
-        <button id="keyAud" class="key" data-pt="L · Letra">L · Letra</button>
+        <button id="keyVis" class="key" data-pt="A · Posição" data-en="A · Position">A · Posición</button>
+        <button id="keyAud" class="key" data-pt="L · Letra" data-en="L · Letter">L · Letra</button>
       </div>
-      <button id="abort" class="ghost" data-pt="Encerrar sessão">Terminar sesión</button>
+      <button id="abort" class="ghost" data-pt="Encerrar sessão" data-en="End session">Terminar sesión</button>
     </section>
 
     <section id="summary" class="panel" hidden>

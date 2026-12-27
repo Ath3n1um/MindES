@@ -142,7 +142,7 @@
   /* ---------- Browser UI ---------- */
 
   const $ = (id) => document.getElementById(id);
-  const t = (es, pt) => global.I18N.t(es, pt);
+  const t = (es, pt, en) => global.I18N.t(es, pt, en);
   const STORE_KEY = 'cct-v1';
   const synth = global.speechSynthesis;
   const canSpeak = typeof global.SpeechSynthesisUtterance === 'function' && !!synth;
@@ -229,9 +229,9 @@
 
   function renderHistory() {
     const parts = [
-      t(`ISI inicial: ${store.isi} ms`, `ISI inicial: ${store.isi} ms`),
-      t(`Sesiones completadas: ${store.sessions.length}`, `Sessões concluídas: ${store.sessions.length}`),
-      t(`Evaluaciones: ${store.evaluations.length}`, `Avaliações: ${store.evaluations.length}`),
+      t(`ISI inicial: ${store.isi} ms`, `ISI inicial: ${store.isi} ms`, `Starting ISI: ${store.isi} ms`),
+      t(`Sesiones completadas: ${store.sessions.length}`, `Sessões concluídas: ${store.sessions.length}`, `Completed sessions: ${store.sessions.length}`),
+      t(`Evaluaciones: ${store.evaluations.length}`, `Avaliações: ${store.evaluations.length}`, `Assessments: ${store.evaluations.length}`),
     ];
     let text = parts.join(' · ');
     if (store.sessions.length) {
@@ -239,16 +239,18 @@
         const date = String(s.date || '').slice(0, 10) || '—';
         return t(
           `${date}: ISI mediana ${s.medianIsi} ms · ${Math.round((s.accuracy || 0) * 100)} % (${s.correct}/${s.total})`,
-          `${date}: ISI mediana ${s.medianIsi} ms · ${Math.round((s.accuracy || 0) * 100)} % (${s.correct}/${s.total})`
+          `${date}: ISI mediana ${s.medianIsi} ms · ${Math.round((s.accuracy || 0) * 100)} % (${s.correct}/${s.total})`,
+          `${date}: median ISI ${s.medianIsi} ms · ${Math.round((s.accuracy || 0) * 100)} % (${s.correct}/${s.total})`
         );
       });
-      text += `\n${t('Últimas sesiones:', 'Últimas sessões:')}\n${lastFive.join('\n')}`;
+      text += `\n${t('Últimas sesiones:', 'Últimas sessões:', 'Recent sessions:')}\n${lastFive.join('\n')}`;
     }
     if (store.evaluations.length) {
       const last = store.evaluations[store.evaluations.length - 1];
       text += `\n${t(
         `Última evaluación: ${Math.round((last.accuracy || 0) * 100)} % · ISI calibrado ${last.calibratedIsi} ms`,
-        `Última avaliação: ${Math.round((last.accuracy || 0) * 100)} % · ISI calibrado ${last.calibratedIsi} ms`
+        `Última avaliação: ${Math.round((last.accuracy || 0) * 100)} % · ISI calibrado ${last.calibratedIsi} ms`,
+        `Latest assessment: ${Math.round((last.accuracy || 0) * 100)} % · calibrated ISI ${last.calibratedIsi} ms`
       )}`;
     }
     $('history').textContent = text;
@@ -316,7 +318,8 @@
     try {
       if (synth.speaking || synth.pending) synth.cancel();
       const utterance = new global.SpeechSynthesisUtterance(String(digit));
-      utterance.lang = global.I18N.get() === 'pt' ? 'pt-BR' : 'es-ES';
+      const lang = global.I18N.get();
+      utterance.lang = lang === 'pt' ? 'pt-BR' : lang === 'en' ? 'en-US' : 'es-ES';
       utterance.rate = 1;
       utterance.onend = finish;
       utterance.onerror = finish;
@@ -439,7 +442,7 @@
     function renderBreak() {
       if (myRun !== runId || !ctx || ctx.phase !== 'break') return;
       const remaining = Math.max(0, Math.ceil((ends - Date.now()) / 1000));
-      text.textContent = t(`Descanso: ${remaining} s`, `Descanso: ${remaining} s`);
+      text.textContent = t(`Descanso: ${remaining} s`, `Descanso: ${remaining} s`, `Break: ${remaining} s`);
       if (remaining > 0) after(250, renderBreak);
     }
     renderBreak();
@@ -462,7 +465,10 @@
         `Precisión: <strong>${Math.round(stats.accuracy * 100)} %</strong></p>`,
       `<p>Respostas corretas: <strong class="ok">${stats.correct}</strong> · Erros: <strong class="danger">${stats.wrong}</strong> · ` +
         `Sem resposta: <strong>${stats.missed}</strong> · Total: <strong>${stats.total}</strong> · ` +
-        `Precisão: <strong>${Math.round(stats.accuracy * 100)} %</strong></p>`
+        `Precisão: <strong>${Math.round(stats.accuracy * 100)} %</strong></p>`,
+      `<p>Correct responses: <strong class="ok">${stats.correct}</strong> · Errors: <strong class="danger">${stats.wrong}</strong> · ` +
+        `No response: <strong>${stats.missed}</strong> · Total: <strong>${stats.total}</strong> · ` +
+        `Accuracy: <strong>${Math.round(stats.accuracy * 100)} %</strong></p>`
     );
   }
 
@@ -474,7 +480,7 @@
     $('summaryTitle').textContent = title;
     $('summaryBody').innerHTML = bodyHtml;
     $('home').hidden = false;
-    $('home').textContent = t('Volver al inicio', 'Voltar ao início');
+    $('home').textContent = t('Volver al inicio', 'Voltar ao início', 'Back to start');
     $('home').onclick = showSetup;
     resetStatsDisplay();
     renderHistory();
@@ -501,12 +507,14 @@
       store.isi = medianIsi;
       saveStore();
       showSummary(
-        t('Sesión aPASAT completada', 'Sessão aPASAT concluída'),
+        t('Sesión aPASAT completada', 'Sessão aPASAT concluída', 'aPASAT session completed'),
         `${statsHtml(stats)}${t(
           `<p>ISI inicial: <strong>${finished.startIsi} ms</strong> · ISI mediana: <strong>${medianIsi} ms</strong> · ` +
             `ISI final: <strong>${finished.adapt.isi} ms</strong>.</p><p>La próxima sesión empieza a <strong>${store.isi} ms</strong>.</p>`,
           `<p>ISI inicial: <strong>${finished.startIsi} ms</strong> · ISI mediana: <strong>${medianIsi} ms</strong> · ` +
-            `ISI final: <strong>${finished.adapt.isi} ms</strong>.</p><p>A próxima sessão começa a <strong>${store.isi} ms</strong>.</p>`
+            `ISI final: <strong>${finished.adapt.isi} ms</strong>.</p><p>A próxima sessão começa a <strong>${store.isi} ms</strong>.</p>`,
+          `<p>Starting ISI: <strong>${finished.startIsi} ms</strong> · Median ISI: <strong>${medianIsi} ms</strong> · ` +
+            `Final ISI: <strong>${finished.adapt.isi} ms</strong>.</p><p>The next session starts at <strong>${store.isi} ms</strong>.</p>`
         )}`
       );
       return;
@@ -526,13 +534,15 @@
     saveStore();
     const lines = finished.evalResults.map((r) => t(
       `<li>${r.isi} ms: <strong>${Math.round(r.accuracy * 100)} %</strong> (${r.correct}/${r.total})</li>`,
+      `<li>${r.isi} ms: <strong>${Math.round(r.accuracy * 100)} %</strong> (${r.correct}/${r.total})</li>`,
       `<li>${r.isi} ms: <strong>${Math.round(r.accuracy * 100)} %</strong> (${r.correct}/${r.total})</li>`
     )).join('');
     showSummary(
-      t('Evaluación PASAT completada', 'Avaliação PASAT concluída'),
+      t('Evaluación PASAT completada', 'Avaliação PASAT concluída', 'PASAT assessment completed'),
       `${statsHtml(stats)}<ul>${lines}</ul>${t(
         `<p>ISI inicial calibrado para el entrenamiento: <strong>${calibrated} ms</strong>.</p>`,
-        `<p>ISI inicial calibrado para o treinamento: <strong>${calibrated} ms</strong>.</p>`
+        `<p>ISI inicial calibrado para o treinamento: <strong>${calibrated} ms</strong>.</p>`,
+        `<p>Starting ISI calibrated for training: <strong>${calibrated} ms</strong>.</p>`
       )}`
     );
   }
@@ -557,7 +567,7 @@
   }
 
   function resetProgress() {
-    if (!window.confirm(t('¿Borrar el ISI, las sesiones y las evaluaciones guardadas?', 'Apagar o ISI, as sessões e as avaliações salvas?'))) return;
+    if (!window.confirm(t('¿Borrar el ISI, las sesiones y las evaluaciones guardadas?', 'Apagar o ISI, as sessões e as avaliações salvas?', 'Delete the saved ISI, sessions and assessments?'))) return;
     try {
       localStorage.removeItem(STORE_KEY);
     } catch (_) {}

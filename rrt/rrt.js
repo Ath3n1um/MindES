@@ -382,7 +382,7 @@
 
   // Browser UI
   const $ = (id) => global.document.getElementById(id);
-  const t = (es, pt) => global.I18N.t(es, pt);
+  const t = (es, pt, en) => global.I18N.t(es, pt, en);
   const STORE_KEY = 'rrt-v1';
   let store;
   let usedWords;
@@ -458,18 +458,20 @@
 
   function renderHistory() {
     const lines = [];
-    const completed = store.completedAll ? ` · ${t('entrenamiento completado', 'treinamento concluído')}` : '';
+    const completed = store.completedAll ? ` · ${t('entrenamiento completado', 'treinamento concluído', 'training completed')}` : '';
     lines.push(t(
       `Etapa actual: ${store.stage}/${STAGE_COUNT}${completed} · Puntos: ${store.points} · Etapas nuevas hoy: ${store.stagesToday}/${MAX_STAGES_PER_DAY}`,
-      `Etapa atual: ${store.stage}/${STAGE_COUNT}${completed} · Pontos: ${store.points} · Etapas novas hoje: ${store.stagesToday}/${MAX_STAGES_PER_DAY}`
+      `Etapa atual: ${store.stage}/${STAGE_COUNT}${completed} · Pontos: ${store.points} · Etapas novas hoje: ${store.stagesToday}/${MAX_STAGES_PER_DAY}`,
+      `Current stage: ${store.stage}/${STAGE_COUNT}${completed} · Points: ${store.points} · New stages today: ${store.stagesToday}/${MAX_STAGES_PER_DAY}`
     ));
     if (store.history.length) {
-      lines.push(t('Últimas sesiones:', 'Últimas sessões:'));
+      lines.push(t('Últimas sesiones:', 'Últimas sessões:', 'Recent sessions:'));
       store.history.slice(-5).reverse().forEach((h) => {
         const date = typeof h.date === 'string' ? h.date.slice(0, 10) : '—';
         lines.push(t(
           `- ${date}: etapa ${h.stage}, ${h.stagesPassed} superadas, ${h.testsFailed} pruebas fallidas, ${h.trials} ensayos`,
-          `- ${date}: etapa ${h.stage}, ${h.stagesPassed} concluídas, ${h.testsFailed} provas não superadas, ${h.trials} ensaios`
+          `- ${date}: etapa ${h.stage}, ${h.stagesPassed} concluídas, ${h.testsFailed} provas não superadas, ${h.trials} ensaios`,
+          `- ${date}: stage ${h.stage}, ${h.stagesPassed} passed, ${h.testsFailed} failed tests, ${h.trials} trials`
         ));
       });
     }
@@ -477,7 +479,8 @@
       const last = store.assessments[store.assessments.length - 1];
       lines.push(t(
         `Última evaluación RAI: ${last.correct}/${last.total} (${(last.accuracy * 100).toFixed(1)}%)`,
-        `Última avaliação RAI: ${last.correct}/${last.total} (${(last.accuracy * 100).toFixed(1)}%)`
+        `Última avaliação RAI: ${last.correct}/${last.total} (${(last.accuracy * 100).toFixed(1)}%)`,
+        `Last RAI assessment: ${last.correct}/${last.total} (${(last.accuracy * 100).toFixed(1)}%)`
       ));
     }
     $('history').textContent = lines.join('\n');
@@ -692,10 +695,11 @@
   function renderTrainingTrial() {
     ctx.trial = generateTrial(store.stage, Math.random, usedWords);
     saveStore();
-    const title = t(`Entrenamiento · Etapa ${store.stage}`, `Treinamento · Etapa ${store.stage}`);
+    const title = t(`Entrenamiento · Etapa ${store.stage}`, `Treinamento · Etapa ${store.stage}`, `Training · Stage ${store.stage}`);
     const label = t(
       `Racha de aciertos: ${ctx.session.streak}/${PASS_STREAK} (16 seguidos para pasar a la prueba)`,
-      `Sequência de acertos: ${ctx.session.streak}/${PASS_STREAK} (16 seguidos para passar à prova)`
+      `Sequência de acertos: ${ctx.session.streak}/${PASS_STREAK} (16 seguidos para passar à prova)`,
+      `Correct streak: ${ctx.session.streak}/${PASS_STREAK} (16 in a row to move on to the test)`
     );
     renderTrial(ctx.trial, title, PASS_STREAK, ctx.session.streak, label);
   }
@@ -704,11 +708,13 @@
     const trial = ctx.testTrials[ctx.session.testIndex];
     const title = t(
       `Prueba · Etapa ${store.stage} · Ensayo ${ctx.session.testIndex + 1}/${TEST_TRIALS}`,
-      `Prova · Etapa ${store.stage} · Ensaio ${ctx.session.testIndex + 1}/${TEST_TRIALS}`
+      `Prova · Etapa ${store.stage} · Ensaio ${ctx.session.testIndex + 1}/${TEST_TRIALS}`,
+      `Test · Stage ${store.stage} · Trial ${ctx.session.testIndex + 1}/${TEST_TRIALS}`
     );
     const label = t(
       `Prueba sin retroalimentación: ${ctx.session.testIndex}/${TEST_TRIALS} respondidos (se exigen los 16 correctos)`,
-      `Prova sem feedback: ${ctx.session.testIndex}/${TEST_TRIALS} respondidos (são exigidos os 16 corretos)`
+      `Prova sem feedback: ${ctx.session.testIndex}/${TEST_TRIALS} respondidos (são exigidos os 16 corretos)`,
+      `Test without feedback: ${ctx.session.testIndex}/${TEST_TRIALS} answered (all 16 must be correct)`
     );
     renderTrial(trial, title, TEST_TRIALS, ctx.session.testIndex, label);
   }
@@ -717,11 +723,13 @@
     const trial = ctx.assessmentTrials[ctx.assessIndex];
     const title = t(
       `Evaluación RAI · Ítem ${ctx.assessIndex + 1}/${ASSESSMENT_TOTAL}`,
-      `Avaliação RAI · Item ${ctx.assessIndex + 1}/${ASSESSMENT_TOTAL}`
+      `Avaliação RAI · Item ${ctx.assessIndex + 1}/${ASSESSMENT_TOTAL}`,
+      `RAI Assessment · Item ${ctx.assessIndex + 1}/${ASSESSMENT_TOTAL}`
     );
     const label = t(
       `Un ensayo por cada una de las 55 etapas, sin retroalimentación: ${ctx.assessIndex}/${ASSESSMENT_TOTAL}`,
-      `Um ensaio por cada uma das 55 etapas, sem feedback: ${ctx.assessIndex}/${ASSESSMENT_TOTAL}`
+      `Um ensaio por cada uma das 55 etapas, sem feedback: ${ctx.assessIndex}/${ASSESSMENT_TOTAL}`,
+      `One trial for each of the 55 stages, without feedback: ${ctx.assessIndex}/${ASSESSMENT_TOTAL}`
     );
     renderTrial(trial, title, ASSESSMENT_TOTAL, ctx.assessIndex, label);
   }
@@ -747,12 +755,13 @@
     syncDay();
     if (store.completedAll) {
       showSummary(
-        t('Entrenamiento completado', 'Treinamento concluído'),
+        t('Entrenamiento completado', 'Treinamento concluído', 'Training completed'),
         t(
           `<p>Has superado las ${STAGE_COUNT} etapas de SMART. Puedes reiniciar el progreso desde la pantalla inicial.</p>`,
-          `<p>Você superou as ${STAGE_COUNT} etapas do SMART. Pode reiniciar o progresso na tela inicial.</p>`
+          `<p>Você superou as ${STAGE_COUNT} etapas do SMART. Pode reiniciar o progresso na tela inicial.</p>`,
+          `<p>You have passed all ${STAGE_COUNT} SMART stages. You can reset your progress from the start screen.</p>`
         ),
-        t('Volver al inicio', 'Voltar ao início'),
+        t('Volver al inicio', 'Voltar ao início', 'Back to home'),
         showSetup,
         null,
         null
@@ -761,12 +770,13 @@
     }
     if (store.stagesToday >= MAX_STAGES_PER_DAY) {
       showSummary(
-        t('Límite diario alcanzado', 'Limite diário atingido'),
+        t('Límite diario alcanzado', 'Limite diário atingido', 'Daily limit reached'),
         t(
           `<p>Ya has superado ${MAX_STAGES_PER_DAY} etapas nuevas hoy. El estudio limita a 5 etapas nuevas por día para favorecer la consolidación; vuelve mañana.</p>`,
-          `<p>Você já superou ${MAX_STAGES_PER_DAY} etapas novas hoje. O estudo limita a 5 etapas novas por dia para favorecer a consolidação; volte amanhã.</p>`
+          `<p>Você já superou ${MAX_STAGES_PER_DAY} etapas novas hoje. O estudo limita a 5 etapas novas por dia para favorecer a consolidação; volte amanhã.</p>`,
+          `<p>You have already passed ${MAX_STAGES_PER_DAY} new stages today. The study limits you to 5 new stages per day to support consolidation; come back tomorrow.</p>`
         ),
-        t('Volver al inicio', 'Voltar ao início'),
+        t('Volver al inicio', 'Voltar ao início', 'Back to home'),
         showSetup,
         null,
         null
@@ -796,12 +806,13 @@
     if (result.finishedAll) {
       endSession();
       showSummary(
-        t('¡Entrenamiento completado!', 'Treinamento concluído!'),
+        t('¡Entrenamiento completado!', 'Treinamento concluído!', 'Training completed!'),
         t(
           `<p>Has superado la etapa ${passedStage} y completado las ${STAGE_COUNT} etapas de SMART.</p><p>Puntos totales: <strong>${store.points}</strong>.</p>`,
-          `<p>Você superou a etapa ${passedStage} e concluiu as ${STAGE_COUNT} etapas do SMART.</p><p>Pontos totais: <strong>${store.points}</strong>.</p>`
+          `<p>Você superou a etapa ${passedStage} e concluiu as ${STAGE_COUNT} etapas do SMART.</p><p>Pontos totais: <strong>${store.points}</strong>.</p>`,
+          `<p>You have passed stage ${passedStage} and completed all ${STAGE_COUNT} SMART stages.</p><p>Total points: <strong>${store.points}</strong>.</p>`
         ),
-        t('Volver al inicio', 'Voltar ao início'),
+        t('Volver al inicio', 'Voltar ao início', 'Back to home'),
         showSetup,
         null,
         null
@@ -812,12 +823,13 @@
     if (result.dailyCapReached) {
       endSession();
       showSummary(
-        t('Límite diario alcanzado', 'Limite diário atingido'),
+        t('Límite diario alcanzado', 'Limite diário atingido', 'Daily limit reached'),
         t(
           `<p>Etapa ${passedStage} superada. Has ganado <strong>${result.tickets}</strong> ${result.tickets === 1 ? 'punto' : 'puntos'}.</p><p>Has completado las ${MAX_STAGES_PER_DAY} etapas nuevas permitidas por día. El progreso queda guardado; vuelve mañana para continuar con la etapa <strong>${store.stage}</strong>.</p>`,
-          `<p>Etapa ${passedStage} superada. Você ganhou <strong>${result.tickets}</strong> ${result.tickets === 1 ? 'ponto' : 'pontos'}.</p><p>Você concluiu as ${MAX_STAGES_PER_DAY} etapas novas permitidas por dia. O progresso fica salvo; volte amanhã para continuar na etapa <strong>${store.stage}</strong>.</p>`
+          `<p>Etapa ${passedStage} superada. Você ganhou <strong>${result.tickets}</strong> ${result.tickets === 1 ? 'ponto' : 'pontos'}.</p><p>Você concluiu as ${MAX_STAGES_PER_DAY} etapas novas permitidas por dia. O progresso fica salvo; volte amanhã para continuar na etapa <strong>${store.stage}</strong>.</p>`,
+          `<p>Stage ${passedStage} passed. You earned <strong>${result.tickets}</strong> ${result.tickets === 1 ? 'point' : 'points'}.</p><p>You have completed the ${MAX_STAGES_PER_DAY} new stages allowed per day. Your progress is saved; come back tomorrow to continue with stage <strong>${store.stage}</strong>.</p>`
         ),
-        t('Volver al inicio', 'Voltar ao início'),
+        t('Volver al inicio', 'Voltar ao início', 'Back to home'),
         showSetup,
         null,
         null
@@ -826,14 +838,15 @@
     }
 
     showSummary(
-      t(`Etapa ${passedStage} superada`, `Etapa ${passedStage} superada`),
+      t(`Etapa ${passedStage} superada`, `Etapa ${passedStage} superada`, `Stage ${passedStage} passed`),
       t(
         `<p>Prueba de ${TEST_TRIALS} ensayos superada. Has ganado <strong>${result.tickets}</strong> ${result.tickets === 1 ? 'punto' : 'puntos'}.</p><p>Próxima etapa: <strong>${store.stage}</strong>. Etapas nuevas hoy: ${store.stagesToday}/${MAX_STAGES_PER_DAY}. Puntos totales: ${store.points}.</p>`,
-        `<p>Prova de ${TEST_TRIALS} ensaios superada. Você ganhou <strong>${result.tickets}</strong> ${result.tickets === 1 ? 'ponto' : 'pontos'}.</p><p>Próxima etapa: <strong>${store.stage}</strong>. Etapas novas hoje: ${store.stagesToday}/${MAX_STAGES_PER_DAY}. Pontos totais: ${store.points}.</p>`
+        `<p>Prova de ${TEST_TRIALS} ensaios superada. Você ganhou <strong>${result.tickets}</strong> ${result.tickets === 1 ? 'ponto' : 'pontos'}.</p><p>Próxima etapa: <strong>${store.stage}</strong>. Etapas novas hoje: ${store.stagesToday}/${MAX_STAGES_PER_DAY}. Pontos totais: ${store.points}.</p>`,
+        `<p>Test of ${TEST_TRIALS} trials passed. You earned <strong>${result.tickets}</strong> ${result.tickets === 1 ? 'point' : 'points'}.</p><p>Next stage: <strong>${store.stage}</strong>. New stages today: ${store.stagesToday}/${MAX_STAGES_PER_DAY}. Total points: ${store.points}.</p>`
       ),
-      t(`Continuar con la etapa ${store.stage}`, `Continuar com a etapa ${store.stage}`),
+      t(`Continuar con la etapa ${store.stage}`, `Continuar com a etapa ${store.stage}`, `Continue with stage ${store.stage}`),
       () => beginTraining(),
-      t('Terminar sesión', 'Encerrar sessão'),
+      t('Terminar sesión', 'Encerrar sessão', 'Finish session'),
       () => {
         endSession();
         showSetup();
@@ -844,14 +857,15 @@
   function finishTestFailed() {
     sessionStats.testsFailed += 1;
     showSummary(
-      t('Prueba no superada', 'Prova não superada'),
+      t('Prueba no superada', 'Prova não superada', 'Test not passed'),
       t(
         `<p>La prueba exige acertar los ${TEST_TRIALS} ensayos. Vuelves al entrenamiento de la etapa <strong>${store.stage}</strong> con la racha reiniciada.</p>`,
-        `<p>A prova exige acertar os ${TEST_TRIALS} ensaios. Você volta ao treinamento da etapa <strong>${store.stage}</strong> com a sequência reiniciada.</p>`
+        `<p>A prova exige acertar os ${TEST_TRIALS} ensaios. Você volta ao treinamento da etapa <strong>${store.stage}</strong> com a sequência reiniciada.</p>`,
+        `<p>The test requires all ${TEST_TRIALS} trials to be correct. You return to training stage <strong>${store.stage}</strong> with the streak reset.</p>`
       ),
-      t('Reintentar entrenamiento', 'Tentar treinamento novamente'),
+      t('Reintentar entrenamiento', 'Tentar treinamento novamente', 'Retry training'),
       () => beginTraining(),
-      t('Terminar sesión', 'Encerrar sessão'),
+      t('Terminar sesión', 'Encerrar sessão', 'Finish session'),
       () => {
         endSession();
         showSetup();
@@ -910,12 +924,13 @@
     saveStore();
     ctx = null;
     showSummary(
-      t('Evaluación RAI completada', 'Avaliação RAI concluída'),
+      t('Evaluación RAI completada', 'Avaliação RAI concluída', 'RAI assessment completed'),
       t(
         `<p>Aciertos: <strong>${correct}/${total}</strong> (${(accuracy * 100).toFixed(1)}%).</p><p>La evaluación no otorga puntos ni modifica tu etapa de entrenamiento; el resultado queda en el historial.</p>`,
-        `<p>Acertos: <strong>${correct}/${total}</strong> (${(accuracy * 100).toFixed(1)}%).</p><p>A avaliação não dá pontos nem altera sua etapa de treinamento; o resultado fica no histórico.</p>`
+        `<p>Acertos: <strong>${correct}/${total}</strong> (${(accuracy * 100).toFixed(1)}%).</p><p>A avaliação não dá pontos nem altera sua etapa de treinamento; o resultado fica no histórico.</p>`,
+        `<p>Correct: <strong>${correct}/${total}</strong> (${(accuracy * 100).toFixed(1)}%).</p><p>The assessment awards no points and does not change your training stage; the result is kept in the history.</p>`
       ),
-      t('Volver al inicio', 'Voltar ao início'),
+      t('Volver al inicio', 'Voltar ao início', 'Back to home'),
       showSetup,
       null,
       null
@@ -983,7 +998,7 @@
   }
 
   function resetProgress() {
-    if (!global.confirm(t('¿Borrar la etapa, los puntos, el historial y las palabras usadas?', 'Apagar a etapa, os pontos, o histórico e as palavras usadas?'))) return;
+    if (!global.confirm(t('¿Borrar la etapa, los puntos, el historial y las palabras usadas?', 'Apagar a etapa, os pontos, o histórico e as palavras usadas?', 'Delete the stage, points, history and used words?'))) return;
     clearTimers();
     try {
       localStorage.removeItem(STORE_KEY);

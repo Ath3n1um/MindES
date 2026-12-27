@@ -2,13 +2,15 @@
   'use strict';
 
   const KEY = 'lang';
+  const LANGS = ['es', 'pt', 'en'];
   const doc = global.document;
   const originals = new WeakMap();
   const originalAria = new WeakMap();
 
   let current;
   try {
-    current = global.localStorage.getItem(KEY) === 'pt' ? 'pt' : 'es';
+    const saved = global.localStorage.getItem(KEY);
+    current = LANGS.includes(saved) ? saved : 'es';
   } catch (_) {
     current = 'es';
   }
@@ -17,25 +19,28 @@
     return current;
   }
 
-  function t(es, pt) {
-    return current === 'pt' ? pt : es;
+  function t(es, pt, en) {
+    if (current === 'pt') return pt;
+    if (current === 'en') return en != null ? en : es;
+    return es;
   }
 
   function apply(root = doc) {
-    const pt = current === 'pt';
-    doc.documentElement.lang = pt ? 'pt' : 'es';
+    doc.documentElement.lang = current;
     root.querySelectorAll('[data-pt]').forEach((el) => {
       if (!originals.has(el)) originals.set(el, el.innerHTML);
-      el.innerHTML = pt ? el.dataset.pt : originals.get(el);
+      const value = current === 'pt' ? el.dataset.pt : current === 'en' ? el.dataset.en : null;
+      el.innerHTML = value != null ? value : originals.get(el);
     });
     root.querySelectorAll('[data-pt-aria]').forEach((el) => {
       if (!originalAria.has(el)) originalAria.set(el, el.getAttribute('aria-label'));
-      el.setAttribute('aria-label', pt ? el.dataset.ptAria : originalAria.get(el));
+      const value = current === 'pt' ? el.dataset.ptAria : current === 'en' ? el.dataset.enAria : null;
+      el.setAttribute('aria-label', value != null ? value : originalAria.get(el));
     });
   }
 
   function toggle() {
-    current = current === 'pt' ? 'es' : 'pt';
+    current = LANGS[(LANGS.indexOf(current) + 1) % LANGS.length];
     try {
       global.localStorage.setItem(KEY, current);
     } catch (_) {}

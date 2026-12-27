@@ -19,26 +19,34 @@
     1: {
       name: 'Formato físico',
       namePt: 'Formato físico',
+      nameEn: 'Physical format',
       prompt: '¿Ambos números tienen el mismo formato físico? Pulsa J si ambos son arábigos o ambos son romanos; pulsa F si mezclan formatos.',
       promptPt: 'Ambos os números têm o mesmo formato físico? Pressione J se ambos forem arábicos ou ambos forem romanos; pressione F se misturarem formatos.',
+      promptEn: 'Do both numbers have the same physical format? Press J if both are Arabic or both are Roman; press F if they mix formats.',
     },
     2: {
       name: 'Significado',
       namePt: 'Significado',
+      nameEn: 'Meaning',
       prompt: '¿Ambos números representan el mismo número? Pulsa J si tienen el mismo significado; pulsa F si son distintos.',
       promptPt: 'Ambos os números representam o mesmo número? Pressione J se tiverem o mesmo significado; pressione F se forem diferentes.',
+      promptEn: 'Do both numbers represent the same number? Press J if they have the same meaning; press F if they are different.',
     },
     3: {
       name: 'Paridad (mismo formato)',
       namePt: 'Paridade (mesmo formato)',
+      nameEn: 'Parity (same format)',
       prompt: '¿Ambos números tienen la misma paridad? Pulsa J si los dos son pares o los dos son impares; pulsa F si uno es par y el otro impar.',
       promptPt: 'Ambos os números têm a mesma paridade? Pressione J se os dois forem pares ou os dois forem ímpares; pressione F se um for par e o outro ímpar.',
+      promptEn: 'Do both numbers have the same parity? Press J if both are even or both are odd; press F if one is even and the other is odd.',
     },
     4: {
       name: 'Paridad (formatos mixtos)',
       namePt: 'Paridade (formatos mistos)',
+      nameEn: 'Parity (mixed formats)',
       prompt: '¿Ambos números tienen la misma paridad? Pulsa J si los dos son pares o los dos son impares; pulsa F si uno es par y el otro impar.',
       promptPt: 'Ambos os números têm a mesma paridade? Pressione J se os dois forem pares ou os dois forem ímpares; pressione F se um for par e o outro ímpar.',
+      promptEn: 'Do both numbers have the same parity? Press J if both are even or both are odd; press F if one is even and the other is odd.',
     },
   };
 
@@ -246,7 +254,7 @@
   /* ---------- Browser UI ---------- */
 
   const $ = (id) => document.getElementById(id);
-  const t = (es, pt) => global.I18N.t(es, pt);
+  const t = (es, pt, en) => global.I18N.t(es, pt, en);
   const STORE_KEY = 'posner-v1';
   const DEFAULT_OPPORTUNITIES = 10;
   const MAX_OPPORTUNITIES = 20;
@@ -368,16 +376,16 @@
     const best = sessions.reduce((bestLevel, s) => Math.max(bestLevel, s.finalLevel || 1), store.level);
     const totalBlocks = sessions.reduce((sum, s) => sum + (s.blocks || 0), 0);
     const parts = [
-      t(`Nivel actual: ${store.level} (${DIFFICULTY_MS[store.level - 1]} ms)`, `Nível atual: ${store.level} (${DIFFICULTY_MS[store.level - 1]} ms)`),
-      t(`Oportunidades hoy: ${store.attemptsToday}/${currentOpportunities()}`, `Oportunidades hoje: ${store.attemptsToday}/${currentOpportunities()}`),
-      t(`Sesiones completadas: ${sessions.length}`, `Sessões concluídas: ${sessions.length}`),
-      t(`Bloques totales: ${totalBlocks}`, `Blocos totais: ${totalBlocks}`),
-      t(`Mejor nivel: ${best}`, `Melhor nível: ${best}`),
+      t(`Nivel actual: ${store.level} (${DIFFICULTY_MS[store.level - 1]} ms)`, `Nível atual: ${store.level} (${DIFFICULTY_MS[store.level - 1]} ms)`, `Current level: ${store.level} (${DIFFICULTY_MS[store.level - 1]} ms)`),
+      t(`Oportunidades hoy: ${store.attemptsToday}/${currentOpportunities()}`, `Oportunidades hoje: ${store.attemptsToday}/${currentOpportunities()}`, `Opportunities today: ${store.attemptsToday}/${currentOpportunities()}`),
+      t(`Sesiones completadas: ${sessions.length}`, `Sessões concluídas: ${sessions.length}`, `Completed sessions: ${sessions.length}`),
+      t(`Bloques totales: ${totalBlocks}`, `Blocos totais: ${totalBlocks}`, `Total blocks: ${totalBlocks}`),
+      t(`Mejor nivel: ${best}`, `Melhor nível: ${best}`, `Best level: ${best}`),
     ];
     if (evaluations.length) {
       const last = evaluations[evaluations.length - 1];
-      const rt = Number.isFinite(last.meanRt) ? ` · ${t('TR medio', 'TR médio')} ${Math.round(last.meanRt)} ms` : '';
-      parts.push(t(`Última evaluación: ${Math.round((last.accuracy || 0) * 100)} %${rt}`, `Última avaliação: ${Math.round((last.accuracy || 0) * 100)} %${rt}`));
+      const rt = Number.isFinite(last.meanRt) ? ` · ${t('TR medio', 'TR médio', 'Mean RT')} ${Math.round(last.meanRt)} ms` : '';
+      parts.push(t(`Última evaluación: ${Math.round((last.accuracy || 0) * 100)} %${rt}`, `Última avaliação: ${Math.round((last.accuracy || 0) * 100)} %${rt}`, `Last assessment: ${Math.round((last.accuracy || 0) * 100)} %${rt}`));
     }
     let text = parts.join(' · ');
     if (sessions.length) {
@@ -385,10 +393,11 @@
         const rt = Number.isFinite(s.meanRt) ? `${Math.round(s.meanRt)} ms` : '—';
         return t(
           `${s.date}: nivel final ${s.finalLevel} · ${Math.round((s.accuracy || 0) * 100)} % · TR ${rt}`,
-          `${s.date}: nível final ${s.finalLevel} · ${Math.round((s.accuracy || 0) * 100)} % · TR ${rt}`
+          `${s.date}: nível final ${s.finalLevel} · ${Math.round((s.accuracy || 0) * 100)} % · TR ${rt}`,
+          `${s.date}: final level ${s.finalLevel} · ${Math.round((s.accuracy || 0) * 100)} % · RT ${rt}`
         );
       });
-      text += `\n${t('Últimas sesiones:', 'Últimas sessões:')}\n${lastFive.join('\n')}`;
+      text += `\n${t('Últimas sesiones:', 'Últimas sessões:', 'Recent sessions:')}\n${lastFive.join('\n')}`;
     }
     $('history').textContent = text;
   }
@@ -397,10 +406,10 @@
     if (!ctx) return;
     $('level').textContent = ctx.mode === 'training'
       ? `${ctx.level} · ${ctx.durationMs} ms`
-      : t('Niveles 3–4', 'Níveis 3–4');
+      : t('Niveles 3–4', 'Níveis 3–4', 'Levels 3–4');
     $('opportunity').textContent = ctx.mode === 'training'
       ? `${store.attemptsToday + 1}/${ctx.opportunities}`
-      : (ctx.practice ? t('Práctica', 'Prática') : t('Principal', 'Principal'));
+      : (ctx.practice ? t('Práctica', 'Prática', 'Practice') : t('Principal', 'Principal', 'Main'));
     $('trial').textContent = `${Math.min(ctx.index + 1, ctx.trials.length)}/${ctx.trials.length}`;
     $('errors').textContent = ctx.mode === 'training'
       ? `${ctx.errors}/${MAX_ERRORS}`
@@ -420,12 +429,13 @@
     const opportunities = currentOpportunities();
     if (store.attemptsToday >= opportunities) {
       showSummary(
-        t('Sesión diaria completada', 'Sessão diária concluída'),
+        t('Sesión diaria completada', 'Sessão diária concluída', 'Daily session completed'),
         t(
           `<p>Ya completaste las ${store.attemptsToday} oportunidades de hoy. Vuelve mañana para continuar en el nivel ${store.level} (${DIFFICULTY_MS[store.level - 1]} ms) o reinicia el progreso.</p>`,
-          `<p>Você já completou as ${store.attemptsToday} oportunidades de hoje. Volte amanhã para continuar no nível ${store.level} (${DIFFICULTY_MS[store.level - 1]} ms) ou reinicie o progresso.</p>`
+          `<p>Você já completou as ${store.attemptsToday} oportunidades de hoje. Volte amanhã para continuar no nível ${store.level} (${DIFFICULTY_MS[store.level - 1]} ms) ou reinicie o progresso.</p>`,
+          `<p>You have already completed today's ${store.attemptsToday} opportunities. Come back tomorrow to continue at level ${store.level} (${DIFFICULTY_MS[store.level - 1]} ms) or reset your progress.</p>`
         ),
-        t('Volver al inicio', 'Voltar ao início'),
+        t('Volver al inicio', 'Voltar ao início', 'Back to start'),
         showSetup,
         null,
         null
@@ -490,8 +500,8 @@
     const trial = ctx.trials[ctx.index];
     const rule = RULES[trial.rule];
     $('stage').innerHTML =
-      `<div class="rule-tag">${t('Regla', 'Regra')} ${trial.rule} · ${t(rule.name, rule.namePt)}</div>` +
-      `<p class="rule-detail">${t(rule.prompt, rule.promptPt)}</p>`;
+      `<div class="rule-tag">${t('Regla', 'Regra', 'Rule')} ${trial.rule} · ${t(rule.name, rule.namePt, rule.nameEn)}</div>` +
+      `<p class="rule-detail">${t(rule.prompt, rule.promptPt, rule.promptEn)}</p>`;
     $('continueBtn').hidden = false;
   }
 
@@ -500,7 +510,7 @@
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     ctx.phase = 'fixation';
     $('continueBtn').hidden = true;
-    $('stage').innerHTML = `<span class="fixation" aria-label="${t('Cruz de fijación', 'Cruz de fixação')}">+</span>`;
+    $('stage').innerHTML = `<span class="fixation" aria-label="${t('Cruz de fijación', 'Cruz de fixação', 'Fixation cross')}">+</span>`;
     setKeysEnabled(false);
     const myRun = runId;
     after(FIXATION_MS, () => {
@@ -558,7 +568,11 @@
       `<p>Ensaios: <strong>${stats.total}</strong> · Acertos: <strong class="ok">${stats.correct}</strong> · ` +
         `Erros: <strong class="danger">${stats.errors}</strong> (${stats.wrong} incorretos, ${stats.omissions} sem resposta) · ` +
         `Precisão: <strong>${Math.round(stats.accuracy * 100)} %</strong> · ` +
-        `TR médio dos acertos: <strong>${rt}</strong></p>`
+        `TR médio dos acertos: <strong>${rt}</strong></p>`,
+      `<p>Trials: <strong>${stats.total}</strong> · Correct: <strong class="ok">${stats.correct}</strong> · ` +
+        `Errors: <strong class="danger">${stats.errors}</strong> (${stats.wrong} incorrect, ${stats.omissions} unanswered) · ` +
+        `Accuracy: <strong>${Math.round(stats.accuracy * 100)} %</strong> · ` +
+        `Mean RT of correct responses: <strong>${rt}</strong></p>`
     );
   }
 
@@ -631,49 +645,56 @@
       message = transition.change === 'up'
         ? t(
             `≤ ${MAX_ERRORS} errores: subes al nivel ${transition.level} (${DIFFICULTY_MS[transition.level - 1]} ms).`,
-            `≤ ${MAX_ERRORS} erros: você sobe para o nível ${transition.level} (${DIFFICULTY_MS[transition.level - 1]} ms).`
+            `≤ ${MAX_ERRORS} erros: você sobe para o nível ${transition.level} (${DIFFICULTY_MS[transition.level - 1]} ms).`,
+            `≤ ${MAX_ERRORS} errors: you move up to level ${transition.level} (${DIFFICULTY_MS[transition.level - 1]} ms).`
           )
         : t(
             `≤ ${MAX_ERRORS} errores: ya estabas en el nivel máximo (${DIFFICULTY_MS[transition.level - 1]} ms).`,
-            `≤ ${MAX_ERRORS} erros: você já estava no nível máximo (${DIFFICULTY_MS[transition.level - 1]} ms).`
+            `≤ ${MAX_ERRORS} erros: você já estava no nível máximo (${DIFFICULTY_MS[transition.level - 1]} ms).`,
+            `≤ ${MAX_ERRORS} errors: you were already at the maximum level (${DIFFICULTY_MS[transition.level - 1]} ms).`
           );
     } else if (transition.change === 'retry') {
       message = t(
         `Más de ${MAX_ERRORS} errores: repites el nivel ${transition.level} (${DIFFICULTY_MS[transition.level - 1]} ms). Fallo consecutivo ${transition.fails}/${MAX_FAILS}.`,
-        `Mais de ${MAX_ERRORS} erros: você repete o nível ${transition.level} (${DIFFICULTY_MS[transition.level - 1]} ms). Falha consecutiva ${transition.fails}/${MAX_FAILS}.`
+        `Mais de ${MAX_ERRORS} erros: você repete o nível ${transition.level} (${DIFFICULTY_MS[transition.level - 1]} ms). Falha consecutiva ${transition.fails}/${MAX_FAILS}.`,
+        `More than ${MAX_ERRORS} errors: you repeat level ${transition.level} (${DIFFICULTY_MS[transition.level - 1]} ms). Consecutive failure ${transition.fails}/${MAX_FAILS}.`
       );
     } else if (transition.change === 'down') {
       message = t(
         `Tercer fallo consecutivo en el nivel ${beforeLevel}: bajas al nivel ${transition.level} (${DIFFICULTY_MS[transition.level - 1]} ms).`,
-        `Terceira falha consecutiva no nível ${beforeLevel}: você desce para o nível ${transition.level} (${DIFFICULTY_MS[transition.level - 1]} ms).`
+        `Terceira falha consecutiva no nível ${beforeLevel}: você desce para o nível ${transition.level} (${DIFFICULTY_MS[transition.level - 1]} ms).`,
+        `Third consecutive failure at level ${beforeLevel}: you move down to level ${transition.level} (${DIFFICULTY_MS[transition.level - 1]} ms).`
       );
     } else {
       message = t(
         `Tercer fallo consecutivo en el nivel ${beforeLevel} (mínimo): permaneces en el nivel ${transition.level} (${DIFFICULTY_MS[transition.level - 1]} ms).`,
-        `Terceira falha consecutiva no nível ${beforeLevel} (mínimo): você permanece no nível ${transition.level} (${DIFFICULTY_MS[transition.level - 1]} ms).`
+        `Terceira falha consecutiva no nível ${beforeLevel} (mínimo): você permanece no nível ${transition.level} (${DIFFICULTY_MS[transition.level - 1]} ms).`,
+        `Third consecutive failure at level ${beforeLevel} (minimum): you stay at level ${transition.level} (${DIFFICULTY_MS[transition.level - 1]} ms).`
       );
     }
 
     const progressLine = dayDone
       ? t(
           `<p>Sesión diaria completada: ${store.attemptsToday} oportunidades. Nivel final registrado: <strong>${store.level}</strong>.</p>`,
-          `<p>Sessão diária concluída: ${store.attemptsToday} oportunidades. Nível final registrado: <strong>${store.level}</strong>.</p>`
+          `<p>Sessão diária concluída: ${store.attemptsToday} oportunidades. Nível final registrado: <strong>${store.level}</strong>.</p>`,
+          `<p>Daily session completed: ${store.attemptsToday} opportunities. Final level recorded: <strong>${store.level}</strong>.</p>`
         )
       : t(
           `<p>Oportunidades de hoy: ${store.attemptsToday}/${finished.opportunities}.</p>`,
-          `<p>Oportunidades de hoje: ${store.attemptsToday}/${finished.opportunities}.</p>`
+          `<p>Oportunidades de hoje: ${store.attemptsToday}/${finished.opportunities}.</p>`,
+          `<p>Today's opportunities: ${store.attemptsToday}/${finished.opportunities}.</p>`
         );
 
     const body = `<p>${message}</p>${statsHtml(stats)}${progressLine}`;
     if (dayDone) {
-      showSummary(t('Sesión diaria completada', 'Sessão diária concluída'), body, t('Volver al inicio', 'Voltar ao início'), showSetup, null, null);
+      showSummary(t('Sesión diaria completada', 'Sessão diária concluída', 'Daily session completed'), body, t('Volver al inicio', 'Voltar ao início', 'Back to start'), showSetup, null, null);
     } else {
       showSummary(
-        t(`Oportunidad ${store.attemptsToday}/${finished.opportunities} completada`, `Oportunidade ${store.attemptsToday}/${finished.opportunities} concluída`),
+        t(`Oportunidad ${store.attemptsToday}/${finished.opportunities} completada`, `Oportunidade ${store.attemptsToday}/${finished.opportunities} concluída`, `Opportunity ${store.attemptsToday}/${finished.opportunities} completed`),
         body,
-        t(`Siguiente oportunidad (nivel ${store.level})`, `Próxima oportunidade (nível ${store.level})`),
+        t(`Siguiente oportunidad (nivel ${store.level})`, `Próxima oportunidade (nível ${store.level})`, `Next opportunity (level ${store.level})`),
         beginTrainingSession,
-        t('Terminar sesión', 'Encerrar sessão'),
+        t('Terminar sesión', 'Encerrar sessão', 'End session'),
         showSetup
       );
     }
@@ -682,14 +703,15 @@
   function finishEvaluationBlock(finished, stats) {
     if (finished.practice) {
       showSummary(
-        t('Práctica completada', 'Prática concluída'),
+        t('Práctica completada', 'Prática concluída', 'Practice completed'),
         t(
           `<p>Práctica completada (no cuenta para el resultado).</p>${statsHtml(stats)}`,
-          `<p>Prática concluída (não conta para o resultado).</p>${statsHtml(stats)}`
+          `<p>Prática concluída (não conta para o resultado).</p>${statsHtml(stats)}`,
+          `<p>Practice completed (does not count toward the result).</p>${statsHtml(stats)}`
         ),
-        t('Comenzar evaluación (32 ensayos)', 'Começar avaliação (32 ensaios)'),
+        t('Comenzar evaluación (32 ensayos)', 'Começar avaliação (32 ensaios)', 'Start assessment (32 trials)'),
         () => beginEvaluation(false),
-        t('Volver al inicio', 'Voltar ao início'),
+        t('Volver al inicio', 'Voltar ao início', 'Back to start'),
         showSetup
       );
       return;
@@ -706,12 +728,13 @@
     });
     saveStore();
     showSummary(
-      t('Evaluación completada', 'Avaliação concluída'),
+      t('Evaluación completada', 'Avaliação concluída', 'Assessment completed'),
       t(
         `<p>Evaluación de recuperación a largo plazo (niveles 3 y 4):</p>${statsHtml(stats)}<p>Resultado guardado en el historial.</p>`,
-        `<p>Avaliação de recuperação de longo prazo (níveis 3 e 4):</p>${statsHtml(stats)}<p>Resultado salvo no histórico.</p>`
+        `<p>Avaliação de recuperação de longo prazo (níveis 3 e 4):</p>${statsHtml(stats)}<p>Resultado salvo no histórico.</p>`,
+        `<p>Long-term memory retrieval assessment (levels 3 and 4):</p>${statsHtml(stats)}<p>Result saved in history.</p>`
       ),
-      t('Volver al inicio', 'Voltar ao início'),
+      t('Volver al inicio', 'Voltar ao início', 'Back to start'),
       showSetup,
       null,
       null
@@ -739,7 +762,7 @@
   }
 
   function resetProgress() {
-    if (!window.confirm(t('¿Borrar el nivel, las sesiones y las evaluaciones guardadas?', 'Apagar o nível, as sessões e as avaliações salvas?'))) return;
+    if (!window.confirm(t('¿Borrar el nivel, las sesiones y las evaluaciones guardadas?', 'Apagar o nível, as sessões e as avaliações salvas?', 'Delete the saved level, sessions, and assessments?'))) return;
     try {
       localStorage.removeItem(STORE_KEY);
     } catch (_) {}

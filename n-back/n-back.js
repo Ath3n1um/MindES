@@ -135,7 +135,7 @@
   /* ---------- Browser UI ---------- */
 
   const $ = (id) => document.getElementById(id);
-  const t = (es, pt) => global.I18N.t(es, pt);
+  const t = (es, pt, en) => global.I18N.t(es, pt, en);
   const STORE_KEY = 'nback-v1';
   const rules = new Set(['errors', 'accuracy']);
   const modes = { both: 1, visual: 1, auditory: 1 };
@@ -199,7 +199,8 @@
     try {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = global.I18N.get() === 'pt' ? 'pt-BR' : 'es-ES';
+      const lang = global.I18N.get();
+      utterance.lang = lang === 'pt' ? 'pt-BR' : lang === 'en' ? 'en-US' : 'es-ES';
       utterance.rate = 1.15;
       window.speechSynthesis.speak(utterance);
     } catch (_) {}
@@ -223,7 +224,8 @@
     $('sessions').textContent = String(sessions.length);
     $('history').textContent = t(
       `Nivel actual: ${store.level} · Sesiones: ${sessions.length} · Minutos entrenados: ${minutes} · Mejor N: ${best}`,
-      `Nível atual: ${store.level} · Sessões: ${sessions.length} · Minutos treinados: ${minutes} · Melhor N: ${best}`
+      `Nível atual: ${store.level} · Sessões: ${sessions.length} · Minutos treinados: ${minutes} · Melhor N: ${best}`,
+      `Current level: ${store.level} · Sessions: ${sessions.length} · Minutes trained: ${minutes} · Best N: ${best}`
     );
   }
 
@@ -339,8 +341,8 @@
 
   function modalityRows(mode, stats) {
     const rows = [];
-    if (mode !== 'auditory') rows.push(modalityRow(t('Posición (A)', 'Posição (A)'), stats.vis));
-    if (mode !== 'visual') rows.push(modalityRow(t('Letra (L)', 'Letra (L)'), stats.aud));
+    if (mode !== 'auditory') rows.push(modalityRow(t('Posición (A)', 'Posição (A)', 'Position (A)'), stats.vis));
+    if (mode !== 'visual') rows.push(modalityRow(t('Letra (L)', 'Letra (L)', 'Letter (L)'), stats.aud));
     return rows.join('');
   }
 
@@ -350,22 +352,24 @@
     setTraining(false);
     $('summaryTitle').textContent = t(
       `Bloque ${session.blocksDone}/${session.blocks} completado`,
-      `Bloco ${session.blocksDone}/${session.blocks} concluído`
+      `Bloco ${session.blocksDone}/${session.blocks} concluído`,
+      `Block ${session.blocksDone}/${session.blocks} completed`
     );
     $('summaryBody').innerHTML =
       t(
         `<p>Nivel entrenado: <strong>N = ${n}</strong> → siguiente nivel: <strong>N = ${nextN}</strong></p>`,
-        `<p>Nível treinado: <strong>N = ${n}</strong> → próximo nível: <strong>N = ${nextN}</strong></p>`
+        `<p>Nível treinado: <strong>N = ${n}</strong> → próximo nível: <strong>N = ${nextN}</strong></p>`,
+        `<p>Trained level: <strong>N = ${n}</strong> → next level: <strong>N = ${nextN}</strong></p>`
       ) +
-      `<table><thead><tr><th>${t('Modalidad', 'Modalidade')}</th><th>${t('Aciertos', 'Acertos')}</th><th>${t('Omisiones', 'Omissões')}</th><th>${t('Falsas alarmas', 'Falsos alarmes')}</th><th>${t('Errores', 'Erros')}</th><th>${t('Precisión', 'Precisão')}</th></tr></thead>` +
+      `<table><thead><tr><th>${t('Modalidad', 'Modalidade', 'Modality')}</th><th>${t('Aciertos', 'Acertos', 'Correct')}</th><th>${t('Omisiones', 'Omissões', 'Misses')}</th><th>${t('Falsas alarmas', 'Falsos alarmes', 'False alarms')}</th><th>${t('Errores', 'Erros', 'Errors')}</th><th>${t('Precisión', 'Precisão', 'Accuracy')}</th></tr></thead>` +
       `<tbody>${modalityRows(session.mode, stats)}</tbody></table>`;
 
     const more = session.blocksDone < session.blocks;
     const nextBtn = $('next');
     const stopBtn = $('stop');
     nextBtn.textContent = more
-      ? t(`Siguiente bloque (N = ${nextN})`, `Próximo bloco (N = ${nextN})`)
-      : t('Finalizar sesión', 'Encerrar sessão');
+      ? t(`Siguiente bloque (N = ${nextN})`, `Próximo bloco (N = ${nextN})`, `Next block (N = ${nextN})`)
+      : t('Finalizar sesión', 'Encerrar sessão', 'Finish session');
     nextBtn.onclick = more
       ? () => {
           $('summary').hidden = true;
@@ -387,9 +391,10 @@
     const minutes = Math.max(1, Math.round((Date.now() - session.started) / 60000));
     return t(
       `<p>Bloques: <strong>${session.blocksDone}</strong> · Nivel inicial: <strong>N = ${session.startN}</strong> · Mejor N: <strong>${session.maxN}</strong> · Duración: <strong>${minutes} min</strong></p>`,
-      `<p>Blocos: <strong>${session.blocksDone}</strong> · Nível inicial: <strong>N = ${session.startN}</strong> · Melhor N: <strong>${session.maxN}</strong> · Duração: <strong>${minutes} min</strong></p>`
+      `<p>Blocos: <strong>${session.blocksDone}</strong> · Nível inicial: <strong>N = ${session.startN}</strong> · Melhor N: <strong>${session.maxN}</strong> · Duração: <strong>${minutes} min</strong></p>`,
+      `<p>Blocks: <strong>${session.blocksDone}</strong> · Starting level: <strong>N = ${session.startN}</strong> · Best N: <strong>${session.maxN}</strong> · Duration: <strong>${minutes} min</strong></p>`
     ) +
-      `<table><thead><tr><th>${t('Modalidad', 'Modalidade')}</th><th>${t('Aciertos', 'Acertos')}</th><th>${t('Omisiones', 'Omissões')}</th><th>${t('Falsas alarmas', 'Falsos alarmes')}</th><th>${t('Errores', 'Erros')}</th><th>${t('Precisión', 'Precisão')}</th></tr></thead>` +
+      `<table><thead><tr><th>${t('Modalidad', 'Modalidade', 'Modality')}</th><th>${t('Aciertos', 'Acertos', 'Correct')}</th><th>${t('Omisiones', 'Omissões', 'Misses')}</th><th>${t('Falsas alarmas', 'Falsos alarmes', 'False alarms')}</th><th>${t('Errores', 'Erros', 'Errors')}</th><th>${t('Precisión', 'Precisão', 'Accuracy')}</th></tr></thead>` +
       `<tbody>${modalityRows(session.mode, { vis: withAcc(session.vis), aud: withAcc(session.aud) })}</tbody></table>`;
   }
 
@@ -416,16 +421,16 @@
     $('summary').hidden = false;
     setTraining(false);
     $('summaryTitle').textContent = done.blocksDone > 0
-      ? t('Sesión completada', 'Sessão concluída')
-      : t('Sesión detenida', 'Sessão interrompida');
+      ? t('Sesión completada', 'Sessão concluída', 'Session completed')
+      : t('Sesión detenida', 'Sessão interrompida', 'Session stopped');
     $('summaryBody').innerHTML = done.blocksDone > 0
       ? sessionSummaryHtml()
-      : t('<p>No se completó ningún bloque.</p>', '<p>Nenhum bloco foi concluído.</p>');
+      : t('<p>No se completó ningún bloque.</p>', '<p>Nenhum bloco foi concluído.</p>', '<p>No block was completed.</p>');
 
     session = null;
     accepting = false;
     $('abort').hidden = true;
-    $('next').textContent = t('Volver al inicio', 'Voltar ao início');
+    $('next').textContent = t('Volver al inicio', 'Voltar ao início', 'Back to start');
     $('next').onclick = showSetup;
     $('stop').hidden = true;
     renderHistory();

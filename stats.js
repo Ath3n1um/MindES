@@ -146,7 +146,7 @@
   /* ---------- Browser UI ---------- */
 
   const doc = global.document;
-  const t = (es, pt) => global.I18N.t(es, pt);
+  const t = (es, pt, en) => global.I18N.t(es, pt, en);
 
   function read(key) {
     try {
@@ -185,7 +185,7 @@
   }
 
   function chartHtml(series, labelText) {
-    if (!series.length) return `<p class="hint">${esc(t('Sin sesiones registradas.', 'Nenhuma sessão registrada.'))}</p>`;
+    if (!series.length) return `<p class="hint">${esc(t('Sin sesiones registradas.', 'Nenhuma sessão registrada.', 'No sessions recorded.'))}</p>`;
     const max = Math.max(1, ...series.map((p) => p.value));
     const bars = series.map((p) => {
       const height = Math.max(4, Math.round((p.value / max) * 100));
@@ -204,12 +204,12 @@
     const isPosner = tool.id === 'posner';
     const isCct = tool.id === 'cct';
     const name = isNback
-      ? t('N-back dual', 'N-back dual')
+      ? t('N-back dual', 'N-back dual', 'Dual N-back')
       : isPosner
-        ? t('Posner adaptativo', 'Posner adaptativo')
+        ? t('Posner adaptativo', 'Posner adaptativo', 'Adaptive Posner')
         : isCct
-          ? t('aPASAT (control cognitivo)', 'aPASAT (controle cognitivo)')
-          : t('Razonamiento relacional (RRT / SMART)', 'Raciocínio relacional (RRT / SMART)');
+          ? t('aPASAT (control cognitivo)', 'aPASAT (controle cognitivo)', 'aPASAT (cognitive control)')
+          : t('Razonamiento relacional (RRT / SMART)', 'Raciocínio relacional (RRT / SMART)', 'Relational reasoning (RRT / SMART)');
     const levelText = isNback
       ? `N = ${tool.level}`
       : isPosner
@@ -218,26 +218,26 @@
           ? `ISI ${tool.isi} ms`
           : `${tool.level}/${tool.maxLevel}${tool.completed ? ' ✓' : ''}`;
     const metrics = [
-      metric(t('Tiempo', 'Tempo'), minutes(tool.time)),
-      metric(t('Precisión', 'Precisão'), pct(tool.accuracy)),
-      metric(t('Nivel', 'Nível'), esc(levelText)),
-      metric(t('Tendencia', 'Tendência'), trendHtml(tool.trend)),
-      metric(isPosner || isCct ? t('Evaluaciones', 'Avaliações') : t('Sesiones', 'Sessões'), String(isPosner || isCct ? tool.evaluations : tool.sessions)),
+      metric(t('Tiempo', 'Tempo', 'Time'), minutes(tool.time)),
+      metric(t('Precisión', 'Precisão', 'Accuracy'), pct(tool.accuracy)),
+      metric(t('Nivel', 'Nível', 'Level'), esc(levelText)),
+      metric(t('Tendencia', 'Tendência', 'Trend'), trendHtml(tool.trend)),
+      metric(isPosner || isCct ? t('Evaluaciones', 'Avaliações', 'Assessments') : t('Sesiones', 'Sessões', 'Sessions'), String(isPosner || isCct ? tool.evaluations : tool.sessions)),
       isNback
-        ? metric(t('Mejor N', 'Melhor N'), String(tool.best))
+        ? metric(t('Mejor N', 'Melhor N', 'Best N'), String(tool.best))
         : isPosner
-          ? metric(t('Mejor nivel', 'Melhor nível'), String(tool.best))
+          ? metric(t('Mejor nivel', 'Melhor nível', 'Best level'), String(tool.best))
           : isCct
-            ? metric(t('Sesiones', 'Sessões'), String(tool.sessions))
-            : metric(t('Puntos', 'Pontos'), String(tool.points)),
+            ? metric(t('Sesiones', 'Sessões', 'Sessions'), String(tool.sessions))
+            : metric(t('Puntos', 'Pontos', 'Points'), String(tool.points)),
     ].join('');
     const chartLabel = isNback
-      ? t('Progreso de nivel N-back', 'Progresso de nível N-back')
+      ? t('Progreso de nivel N-back', 'Progresso de nível N-back', 'N-back level progress')
       : isPosner
-        ? t('Progreso de nivel Posner', 'Progresso de nível Posner')
+        ? t('Progreso de nivel Posner', 'Progresso de nível Posner', 'Posner level progress')
         : isCct
-          ? t('Precisión por sesión aPASAT', 'Precisão por sessão aPASAT')
-          : t('Progreso de etapa RRT', 'Progresso de etapa RRT');
+          ? t('Precisión por sesión aPASAT', 'Precisão por sessão aPASAT', 'aPASAT accuracy per session')
+          : t('Progreso de etapa RRT', 'Progresso de etapa RRT', 'RRT stage progress');
     return `<section class="panel tool">
       <h2>${esc(name)}</h2>
       <div class="metrics">${metrics}</div>
