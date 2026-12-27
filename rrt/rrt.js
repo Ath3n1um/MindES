@@ -409,7 +409,7 @@
   }
 
   function freshSessionStats() {
-    return { trials: 0, correct: 0, stagesPassed: 0, testsFailed: 0, pointsEarned: 0, logged: false };
+    return { trials: 0, correct: 0, stagesPassed: 0, testsFailed: 0, pointsEarned: 0, logged: false, started: Date.now() };
   }
 
   function loadStore() {
@@ -492,6 +492,7 @@
       testsFailed: sessionStats.testsFailed,
       trials: sessionStats.trials,
       points: sessionStats.pointsEarned,
+      minutes: Math.max(1, Math.round((Date.now() - sessionStats.started) / 60000)),
     });
     sessionStats.logged = true;
     saveStore();
@@ -904,6 +905,7 @@
       correct,
       total,
       accuracy,
+      minutes: Math.max(1, Math.round((Date.now() - ctx.started) / 60000)),
     });
     saveStore();
     ctx = null;
@@ -960,6 +962,7 @@
       feedbackId: null,
       limitMs: readTimeLimit(),
       deadline: 0,
+      started: Date.now(),
     };
     saveStore();
     hideFeedback();

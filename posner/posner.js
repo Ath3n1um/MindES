@@ -275,6 +275,7 @@
       dayTrials: 0,
       dayRtSum: 0,
       dayRtCount: 0,
+      dayMs: 0,
       sessions: [],
       evaluations: [],
     };
@@ -294,6 +295,7 @@
         dayTrials: Math.max(0, Math.floor(Number(data.dayTrials)) || 0),
         dayRtSum: Number(data.dayRtSum) || 0,
         dayRtCount: Math.max(0, Math.floor(Number(data.dayRtCount)) || 0),
+        dayMs: Math.max(0, Number(data.dayMs) || 0),
         sessions: Array.isArray(data.sessions) ? data.sessions : [],
         evaluations: Array.isArray(data.evaluations) ? data.evaluations : [],
       };
@@ -318,6 +320,7 @@
     store.dayTrials = 0;
     store.dayRtSum = 0;
     store.dayRtCount = 0;
+    store.dayMs = 0;
     saveStore();
   }
 
@@ -444,6 +447,7 @@
       errors: 0,
       phase: 'rule',
       practice: false,
+      started: Date.now(),
     };
     showTaskPanel();
     renderRulePhase();
@@ -463,6 +467,7 @@
       index: 0,
       errors: 0,
       phase: 'rule',
+      started: Date.now(),
     };
     showTaskPanel();
     renderRulePhase();
@@ -607,6 +612,7 @@
       store.dayRtCount += stats.rtCount;
     }
 
+    store.dayMs = (store.dayMs || 0) + Math.max(0, Date.now() - finished.started);
     const dayDone = store.attemptsToday >= finished.opportunities;
     if (dayDone) {
       store.sessions.push({
@@ -615,6 +621,7 @@
         blocks: store.attemptsToday,
         accuracy: store.dayTrials ? store.dayCorrect / store.dayTrials : 0,
         meanRt: store.dayRtCount ? store.dayRtSum / store.dayRtCount : null,
+        minutes: Math.max(1, Math.round(store.dayMs / 60000)),
       });
     }
     saveStore();
@@ -695,6 +702,7 @@
       correct: stats.correct,
       errors: stats.errors,
       total: stats.total,
+      minutes: Math.max(1, Math.round((Date.now() - finished.started) / 60000)),
     });
     saveStore();
     showSummary(

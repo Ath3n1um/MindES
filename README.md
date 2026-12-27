@@ -4,7 +4,8 @@ Herramientas de entrenamiento cognitivo en HTML, CSS y JavaScript sin dependenci
 
 ## Estructura
 
-- `index.html`: dashboard con enlaces a las tres herramientas y botón ES/PT.
+- `index.html`: dashboard con enlaces a las tres herramientas, estadísticas y botón ES/PT.
+- `stats.html` y `stats.js`: dashboard de estadísticas por herramienta (tiempo, precisión, nivel, tendencia y gráfico).
 - `lang.js`: traducción de la interfaz al portugués mediante atributos `data-pt` y `localStorage` (`lang`).
 - `styles.css`: tema oscuro y componentes compartidos (paleta, panel, estadísticas, botones, tarjetas).
 - `n-back/`: entrenamiento N-back dual adaptativo (`n-back.html`, `n-back.js`, `n-back.test.js`).
@@ -34,6 +35,7 @@ node n-back/n-back.test.js
 node posner/posner.test.js
 node rrt/rrt.test.js
 node lang.test.js
+node stats.test.js
 ```
 
 Cada test imprime `ok` si pasa. No requieren instalar nada.
