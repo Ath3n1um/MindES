@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T13:50:00.000Z",
+  "title": "Design System: Entrenamiento Cognitivo",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Accent Blue",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#93c5fd",
+          "#dbeafe",
+          "#eff6ff"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Accent Blue Hover",
+        "canonical": "#1d4ed8",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#3b82f6",
+          "#93c5fd",
+          "#dbeafe",
+          "#eff6ff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#111827",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#e5e7eb",
+          "#f9fafb"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#6b7280",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#6b7280",
+          "#9ca3af",
+          "#d1d5db",
+          "#e5e7eb",
+          "#f9fafb"
+        ]
+      },
+      "success": {
+        "role": "success",
+        "displayName": "Success Green",
+        "canonical": "#166534",
+        "tonalRamp": [
+          "#052e16",
+          "#14532d",
+          "#166534",
+          "#15803d",
+          "#22c55e",
+          "#86efac",
+          "#bbf7d0",
+          "#dcfce7"
+        ]
+      },
+      "danger": {
+        "role": "danger",
+        "displayName": "Danger Red",
+        "canonical": "#b91c1c",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#ef4444",
+          "#fca5a5",
+          "#fecaca",
+          "#fee2e2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título del dashboard y cabeceras de página."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de tarjeta y de panel."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto general y descripciones."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etiquetas de campos, métricas y botones."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ambient-low",
+        "value": "0 6px 18px rgba(17, 24, 39, .05)",
+        "purpose": "Tarjetas del dashboard y paneles de tarea/estadísticas."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 8px 24px rgba(17, 24, 39, .07)",
+        "purpose": "Tarjeta al pasar el cursor."
+      },
+      {
+        "name": "stimulus-glow",
+        "value": "0 6px 18px rgba(37, 99, 235, .22)",
+        "purpose": "Estímulo activo del N-back."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-shift",
+        "value": "0.15s ease",
+        "purpose": "Transición de borde y sombra en tarjetas y estados."
+      },
+      {
+        "name": "feedback-shift",
+        "value": "0.12s ease",
+        "purpose": "Cambio de fondo y borde en el escenario de tarea."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "860px"
+      },
+      {
+        "name": "md",
+        "value": "720px"
+      },
+      {
+        "name": "xs",
+        "value": "560px"
+      },
+      {
+        "name": "xxs",
+        "value": "520px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal de formularios y tareas; ancho completo, azul sólido.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Entrenar →</button>",
+      "css": ".ds-btn-primary { min-height: 44px; padding: 10px 16px; border: 1px solid transparent; border-radius: 10px; background: #2563eb; color: #ffffff; font: 600 14px/1.5 Geist, system-ui, sans-serif; cursor: pointer; transition: background .15s ease; } .ds-btn-primary:hover:not(:disabled) { background: #1d4ed8; } .ds-btn-primary:active { background: #1e40af; } .ds-btn-primary:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: .5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Acción secundaria o de reinicio; blanco con borde hairline.",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\">Reiniciar</button>",
+      "css": ".ds-btn-ghost { min-height: 44px; padding: 10px 16px; border: 1px solid #e5e7eb; border-radius: 10px; background: #ffffff; color: #111827; font: 400 16px/1.5 Geist, system-ui, sans-serif; cursor: pointer; transition: background .15s ease, border-color .15s ease; } .ds-btn-ghost:hover:not(:disabled) { background: #f8faff; border-color: #cbd5e1; } .ds-btn-ghost:active { background: #eff6ff; } .ds-btn-ghost:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; } .ds-btn-ghost:disabled { opacity: .5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo de formulario con etiqueta apilada y foco azul.",
+      "html": "<label class=\"ds-field\">Duración<select class=\"ds-input\"><option>20 bloques</option></select></label>",
+      "css": ".ds-field { display: grid; gap: 6px; color: #6b7280; font: 400 .9rem/1.5 Geist, system-ui, sans-serif; } .ds-input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 10px; background: #ffffff; color: #111827; font: 400 16px/1.5 Geist, system-ui, sans-serif; } .ds-input:hover { border-color: #cbd5e1; } .ds-input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .15); } .ds-input:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }"
+    },
+    {
+      "name": "Tool Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Tarjeta de herramienta con título, descripción, progreso secundario y CTA.",
+      "html": "<a class=\"ds-card\" href=\"#\"><h2>N-back dual</h2><p>Memoria de trabajo visoespacial y auditiva.</p><div class=\"ds-card-foot\"><span class=\"ds-card-meta\">N = 2 · 3 sesiones</span><span class=\"ds-cta\">Entrenar →</span></div></a>",
+      "css": ".ds-card { display: flex; flex-direction: column; min-height: 205px; padding: 24px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; box-shadow: 0 6px 18px rgba(17, 24, 39, .05); color: #111827; text-decoration: none; transition: border-color .15s ease, box-shadow .15s ease; font-family: Geist, system-ui, sans-serif; } .ds-card:hover { border-color: #cbd5e1; box-shadow: 0 8px 24px rgba(17, 24, 39, .07); } .ds-card:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; } .ds-card h2 { margin: 0 0 10px; font-size: 1.3125rem; line-height: 1.2; letter-spacing: -.01em; } .ds-card p { margin: 0 0 22px; color: #6b7280; font-size: 15.5px; line-height: 1.5; } .ds-card-foot { display: flex; align-items: center; gap: 12px; margin-top: auto; } .ds-card-meta { margin-right: auto; color: #6b7280; font-size: 13px; font-variant-numeric: tabular-nums; } .ds-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 10px; background: #2563eb; color: #ffffff; font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .15s ease; } .ds-card:hover .ds-cta { background: #1d4ed8; }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Contenedor blanco de tareas y estadísticas con borde y sombra ambiente.",
+      "html": "<section class=\"ds-panel\"><h2>N-back</h2><p>Contenido del panel.</p></section>",
+      "css": ".ds-panel { padding: 24px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; box-shadow: 0 6px 18px rgba(17, 24, 39, .05); color: #111827; font-family: Geist, system-ui, sans-serif; }"
+    },
+    {
+      "name": "Metric Cell",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Celda plana de métrica sobre superficie suave, sin sombra.",
+      "html": "<div class=\"ds-metric\"><span>Precisión</span><strong>86%</strong></div>",
+      "css": ".ds-metric { min-width: 0; padding: 10px 12px; background: #f8faff; border: 1px solid #e5e7eb; border-radius: 12px; font-family: Geist, system-ui, sans-serif; } .ds-metric span { display: block; color: #6b7280; font-size: .78rem; } .ds-metric strong { color: #111827; font-size: 1.05rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }"
+    },
+    {
+      "name": "Disclosure Guide",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Explicaciones plegadas por defecto, con objetivo táctil de 44px.",
+      "html": "<details class=\"ds-guide\"><summary>Cómo funciona</summary><p>Reglas de la tarea.</p></details>",
+      "css": ".ds-guide { margin: 0 0 18px; padding: 10px 0; border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; color: #111827; font-family: Geist, system-ui, sans-serif; } .ds-guide summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; } .ds-guide summary:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; } .ds-guide p { margin: 8px 0; font-size: .95rem; }"
+    },
+    {
+      "name": "Answer Key",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Tecla de respuesta con estado pulsado azul.",
+      "html": "<button class=\"ds-key\" type=\"button\">VISUAL (A)</button>",
+      "css": ".ds-key { min-height: 44px; padding: 14px 10px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; color: #111827; font: 600 16px/1.5 Geist, system-ui, sans-serif; cursor: pointer; transition: background .15s ease, border-color .15s ease; } .ds-key:hover:not(:disabled) { background: #f8faff; border-color: #cbd5e1; } .ds-key:active, .ds-key.pressed { background: #2563eb; border-color: #2563eb; color: #ffffff; } .ds-key:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; } .ds-key:disabled { opacity: .5; cursor: not-allowed; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El escritorio sereno",
+    "overview": "La interfaz es un escritorio de trabajo limpio: el usuario llega, elige una herramienta y empieza. El blanco es el material dominante, la tinta oscura define la jerarquía y un único azul señala lo accionable. El acabado toma como referencia la calma de Headspace y Calm y la claridad de datos de Apple Health, sin ironía ni motivos decorativos ajenos a la tarea.\n\nLa densidad es baja a propósito. Cada pantalla tiene una acción principal evidente, agrupaciones cortas y separación generosa. Las explicaciones largas se pliegan en lugar de recortarse; los datos de progreso acompañan sin competir con el botón de entrenar. En las tareas, el tablero o estímulo ocupa el centro y el resto del cromo se retira durante el entrenamiento.\n\nRechazos confirmados: tema oscuro, degradados decorativos, glassmorphism, sombras duras, tarjetas anidadas con sombra y elementos lúdicos o llamativos.",
+    "keyCharacteristics": [
+      "Blanco dominante con tinta #111827 y gris #6b7280.",
+      "Un solo acento azul #2563eb reservado para acciones, foco y el dato activo.",
+      "Tarjetas y paneles con borde hairline, radio amplio y sombra muy baja.",
+      "Tipografía Geist con jerarquía por tamaño y peso, no por color ni cajas.",
+      "Movimiento mínimo: solo transiciones breves de borde, fondo y sombra."
+    ],
+    "rules": [],
+    "dos": [
+      "Do usar #2563eb solo para acciones, foco y el dato activo; el resto de la interfaz se resuelve con neutros.",
+      "Do mantener objetivos táctiles de al menos 44px y foco visible con contorno azul de 2px.",
+      "Do conservar el contenido completo plegando explicaciones en <details> en lugar de eliminarlas.",
+      "Do usar Geist con jerarquía por peso y tamaño, y tabular-nums en cifras.",
+      "Do respetar prefers-reduced-motion desactivando transiciones y animaciones."
+    ],
+    "donts": [
+      "Don't usar tema oscuro, degradados decorativos, glassmorphism ni sombras duras.",
+      "Don't anidar tarjetas con sombra dentro de paneles; usar celdas planas sobre #f8faff.",
+      "Don't añadir elementos lúdicos, emojis decorativos ni ironía visual.",
+      "Don't usar grises sobre superficies azules para texto secundario; mantener el contraste mínimo 4.5:1 en cuerpo y 3:1 en texto grande.",
+      "Don't mostrar metadatos de progreso vacíos ni inventar datos cuando no hay sesiones guardadas."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "0d4a9298fd3dcc27951e2498ed9bcd0836fd4eccfcd67f701c97e5c3f8027bc9"
+  }
+}

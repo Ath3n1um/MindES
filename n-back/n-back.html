@@ -16,7 +16,8 @@
     }
     .cell, .center {
       border-radius: 12px;
-      background: #111111;
+      background: var(--soft);
+      border: 1px solid var(--border);
       display: grid;
       place-items: center;
       position: relative;
@@ -27,11 +28,11 @@
       height: 58%;
       border-radius: 12px;
       background: var(--accent);
-      box-shadow: 0 0 26px rgba(255, 255, 255, .4);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, .22);
     }
     .keys.single { grid-template-columns: 1fr; }
     table { width: 100%; border-collapse: collapse; margin: 12px 0 16px; font-size: .92rem; }
-    th, td { text-align: center; padding: 6px 8px; }
+    th, td { text-align: center; padding: 6px 8px; border-bottom: 1px solid var(--border); }
     th { color: var(--muted); font-weight: 600; }
   </style>
 </head>
@@ -51,12 +52,15 @@
     </section>
 
     <section id="setup" class="panel">
-      <p data-pt="Em cada ensaio aparecerá um quadrado em uma das 8 posições (visual) e/ou soará uma letra (auditiva), conforme a modalidade escolhida." data-en="On each trial a square will appear in one of 8 positions (visual) and/or a letter will sound (auditory), depending on the selected modality.">En cada ensayo aparecerá un cuadrado en una de 8 posiciones (visual) y/o sonará una letra (auditiva), según la modalidad elegida.</p>
-      <ul>
-        <li data-pt="Pressione <strong>A</strong> se a <strong>posição</strong> coincidir com a de N ensaios atrás." data-en="Press <strong>A</strong> if the <strong>position</strong> matches the one from N trials ago.">Pulsa <strong>A</strong> si la <strong>posición</strong> coincide con la de hace N ensayos.</li>
-        <li data-pt="Pressione <strong>L</strong> se a <strong>letra</strong> coincidir com a de N ensaios atrás." data-en="Press <strong>L</strong> if the <strong>letter</strong> matches the one from N trials ago.">Pulsa <strong>L</strong> si la <strong>letra</strong> coincide con la de hace N ensayos.</li>
-        <li data-pt="Se ambas coincidirem, pressione as duas teclas. O nível N é ajustado ao final de cada bloco." data-en="If both match, press both keys. The N level is adjusted at the end of each block.">Si coinciden ambas, pulsa las dos teclas. El nivel N se ajusta al terminar cada bloque.</li>
-      </ul>
+      <details class="guide">
+        <summary data-pt="Como funciona" data-en="How it works">Cómo funciona</summary>
+        <p data-pt="Em cada ensaio aparecerá um quadrado em uma das 8 posições (visual) e/ou soará uma letra (auditiva), conforme a modalidade escolhida." data-en="On each trial a square will appear in one of 8 positions (visual) and/or a letter will sound (auditory), depending on the selected modality.">En cada ensayo aparecerá un cuadrado en una de 8 posiciones (visual) y/o sonará una letra (auditiva), según la modalidad elegida.</p>
+        <ul>
+          <li data-pt="Pressione <strong>A</strong> se a <strong>posição</strong> coincidir com a de N ensaios atrás." data-en="Press <strong>A</strong> if the <strong>position</strong> matches the one from N trials ago.">Pulsa <strong>A</strong> si la <strong>posición</strong> coincide con la de hace N ensayos.</li>
+          <li data-pt="Pressione <strong>L</strong> se a <strong>letra</strong> coincidir com a de N ensaios atrás." data-en="Press <strong>L</strong> if the <strong>letter</strong> matches the one from N trials ago.">Pulsa <strong>L</strong> si la <strong>letra</strong> coincide con la de hace N ensayos.</li>
+          <li data-pt="Se ambas coincidirem, pressione as duas teclas. O nível N é ajustado ao final de cada bloco." data-en="If both match, press both keys. The N level is adjusted at the end of each block.">Si coinciden ambas, pulsa las dos teclas. El nivel N se ajusta al terminar cada bloque.</li>
+        </ul>
+      </details>
       <div class="fields">
         <label><span data-pt="Modalidade" data-en="Modality">Modalidad</span>
           <select id="mode">

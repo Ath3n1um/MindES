@@ -14,13 +14,14 @@
       justify-content: center;
       gap: 10px;
       text-align: center;
-      background: #111111;
-      border-radius: 12px;
-      padding: 18px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
       margin-bottom: 14px;
     }
-    .rule-tag { color: var(--accent); font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
-    .rule-detail { margin: 0; font-size: 1.08rem; max-width: 540px; }
+    .rule-tag { color: var(--accent); font-size: .85rem; font-weight: 600; }
+    .rule-detail { margin: 0; font-size: 1.05rem; max-width: 540px; }
     .fixation { color: var(--danger); font-size: 4.5rem; font-weight: 700; line-height: 1; }
     .pair {
       display: flex;
@@ -52,13 +53,16 @@
     </section>
 
     <section id="setup" class="panel">
-      <p data-pt="Em cada ensaio você verá uma regra, uma cruz vermelha de fixação e um par de números. Responda conforme a regra:" data-en="In each trial you will see a rule, a red fixation cross, and a pair of numbers. Respond according to the rule:">En cada ensayo verás una regla, una cruz roja de fijación y un par de números. Responde según la regla:</p>
-      <ul>
-        <li data-pt="<strong>J</strong> se o par cumprir a regra; <strong>F</strong> se não cumprir." data-en="<strong>J</strong> if the pair follows the rule; <strong>F</strong> if it does not."><strong>J</strong> si el par cumple la regla; <strong>F</strong> si no la cumple.</li>
-        <li data-pt="<strong>Nível 1 · Formato físico:</strong> J se ambos forem arábicos ou ambos forem romanos (1 e 9; I e IX); F se misturarem formatos (1 e IX)." data-en="<strong>Level 1 · Physical format:</strong> J if both are Arabic or both are Roman (1 and 9; I and IX); F if they mix formats (1 and IX)."><strong>Nivel 1 · Formato físico:</strong> J si ambos son arábigos o ambos son romanos (1 y 9; I y IX); F si mezclan formatos (1 y IX).</li>
-        <li data-pt="<strong>Nível 2 · Significado:</strong> J se ambos representarem o mesmo número (4 e IV); F se não (4 e 3)." data-en="<strong>Level 2 · Meaning:</strong> J if both represent the same number (4 and IV); F if not (4 and 3)."><strong>Nivel 2 · Significado:</strong> J si ambos representan el mismo número (4 y IV); F si no (4 y 3).</li>
-      </ul>
-      <p class="hint" data-pt="Treinamento: 32 ensaios por oportunidade. Com 3 erros ou menos você sobe de nível; com 4 ou mais você repete (máximo 2 repetições; na terceira falha consecutiva você desce). A exposição vai de 1200 ms a 300 ms em 10 níveis. Avaliação: 16 ensaios de prática e 32 principais com regras de paridade (níveis 3 e 4)." data-en="Training: 32 trials per opportunity. With 3 errors or fewer you move up a level; with 4 or more you repeat (maximum 2 repetitions; on the third consecutive failure you move down). Exposure goes from 1200 ms down to 300 ms across 10 levels. Assessment: 16 practice trials and 32 main trials with parity rules (levels 3 and 4).">Entrenamiento: 32 ensayos por oportunidad. Con 3 errores o menos subes de nivel; con 4 o más repites (máximo 2 repeticiones; al tercer fallo consecutivo bajas). La exposición va de 1200 ms a 300 ms en 10 niveles. Evaluación: 16 ensayos de práctica y 32 principales con reglas de paridad (niveles 3 y 4).</p>
+      <details class="guide">
+        <summary data-pt="Como funciona" data-en="How it works">Cómo funciona</summary>
+        <p data-pt="Em cada ensaio você verá uma regra, uma cruz vermelha de fixação e um par de números. Responda conforme a regra:" data-en="In each trial you will see a rule, a red fixation cross, and a pair of numbers. Respond according to the rule:">En cada ensayo verás una regla, una cruz roja de fijación y un par de números. Responde según la regla:</p>
+        <ul>
+          <li data-pt="<strong>J</strong> se o par cumprir a regra; <strong>F</strong> se não cumprir." data-en="<strong>J</strong> if the pair follows the rule; <strong>F</strong> if it does not."><strong>J</strong> si el par cumple la regla; <strong>F</strong> si no la cumple.</li>
+          <li data-pt="<strong>Nível 1 · Formato físico:</strong> J se ambos forem arábicos ou ambos forem romanos (1 e 9; I e IX); F se misturarem formatos (1 e IX)." data-en="<strong>Level 1 · Physical format:</strong> J if both are Arabic or both are Roman (1 and 9; I and IX); F if they mix formats (1 and IX)."><strong>Nivel 1 · Formato físico:</strong> J si ambos son arábigos o ambos son romanos (1 y 9; I y IX); F si mezclan formatos (1 y IX).</li>
+          <li data-pt="<strong>Nível 2 · Significado:</strong> J se ambos representarem o mesmo número (4 e IV); F se não (4 e 3)." data-en="<strong>Level 2 · Meaning:</strong> J if both represent the same number (4 and IV); F if not (4 and 3)."><strong>Nivel 2 · Significado:</strong> J si ambos representan el mismo número (4 y IV); F si no (4 y 3).</li>
+        </ul>
+        <p class="hint" data-pt="Treinamento: 32 ensaios por oportunidade. Com 3 erros ou menos você sobe de nível; com 4 ou mais você repete (máximo 2 repetições; na terceira falha consecutiva você desce). A exposição vai de 1200 ms a 300 ms em 10 níveis. Avaliação: 16 ensaios de prática e 32 principais com regras de paridade (níveis 3 e 4)." data-en="Training: 32 trials per opportunity. With 3 errors or fewer you move up a level; with 4 or more you repeat (maximum 2 repetitions; on the third consecutive failure you move down). Exposure goes from 1200 ms down to 300 ms across 10 levels. Assessment: 16 practice trials and 32 main trials with parity rules (levels 3 and 4).">Entrenamiento: 32 ensayos por oportunidad. Con 3 errores o menos subes de nivel; con 4 o más repites (máximo 2 repeticiones; al tercer fallo consecutivo bajas). La exposición va de 1200 ms a 300 ms en 10 niveles. Evaluación: 16 ensayos de práctica y 32 principales con reglas de paridad (niveles 3 y 4).</p>
+      </details>
       <div class="fields">
         <label><span data-pt="Modo" data-en="Mode">Modo</span>
           <select id="mode">
@@ -72,7 +76,7 @@
       </div>
       <button id="start" class="primary" data-pt="Iniciar sessão" data-en="Start session">Iniciar sesión</button>
       <p class="hint" data-pt="O progresso diário e o histórico são salvos neste navegador." data-en="Daily progress and history are saved in this browser.">El progreso diario y el historial se guardan en este navegador.</p>
-      <button id="reset" class="ghost" style="margin-top: 8px;" data-pt="Reiniciar progresso" data-en="Reset progress">Reiniciar progreso</button>
+      <button id="reset" class="ghost reset" data-pt="Reiniciar progresso" data-en="Reset progress">Reiniciar progreso</button>
       <p id="history" class="hint"></p>
     </section>
 

@@ -12,14 +12,15 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      background: #111111;
-      border-radius: 12px;
-      padding: 18px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
       margin-bottom: 14px;
-      transition: background .12s ease;
+      transition: background .12s ease, border-color .12s ease;
     }
-    .stage.correct { background: rgba(76, 195, 138, .35); }
-    .stage.wrong { background: rgba(255, 90, 90, .35); }
+    .stage.correct { background: var(--ok-bg); border-color: var(--ok-border); }
+    .stage.wrong { background: var(--danger-bg); border-color: var(--danger-border); }
     .digit { font-size: clamp(3rem, 14vw, 5.5rem); font-weight: 700; line-height: 1; }
     .listening { font-size: clamp(2.5rem, 10vw, 4rem); }
     .break-text { font-size: 1.2rem; color: var(--muted); }
@@ -50,16 +51,19 @@
     </section>
 
     <section id="setup" class="panel">
-      <p data-pt="Você verá e ouvirá uma sequência de dígitos de 1 a 9. Some os dois últimos dígitos e toque no resultado (2 a 18) antes do próximo dígito. O primeiro dígito não tem resposta. Teclado: 2–9 de um dígito e 10–18 com dois dígitos (p. ex. 1 e 8)." data-en="You will see and hear a sequence of digits from 1 to 9. Add the last two digits and tap the result (2 to 18) before the next digit. The first digit has no response. Keyboard: 2–9 as a single digit and 10–18 as two digits (e.g. 1 then 8).">Verás y oirás una secuencia de dígitos del 1 al 9. Suma los dos últimos dígitos y pulsa el resultado (2 a 18) antes del siguiente dígito. El primer dígito no tiene respuesta. Teclado: 2–9 de una cifra y 10–18 con dos cifras (p. ej. 1 y 8).</p>
-      <ul>
-        <li data-pt="<strong>Treinamento aPASAT:</strong> 3 blocos de 120 ensaios com 30 s de descanso; o ISI adapta-se em passos de 100 ms." data-en="<strong>aPASAT training:</strong> 3 blocks of 120 trials with 30 s breaks; the ISI adapts in steps of 100 ms."> <strong>Entrenamiento aPASAT:</strong> 3 bloques de 120 ensayos con 30 s de descanso; el ISI se adapta en pasos de 100 ms.</li>
-        <li data-pt="<strong>Adaptação:</strong> 4 respostas corretas consecutivas aceleram 100 ms; 4 erros ou omissões consecutivos tornam mais lento 100 ms." data-en="<strong>Adaptation:</strong> 4 consecutive correct responses speed up by 100 ms; 4 consecutive errors or omissions slow down by 100 ms."> <strong>Adaptación:</strong> 4 respuestas correctas seguidas aceleran 100 ms; 4 errores u omisiones seguidos ralentizan 100 ms.</li>
-        <li data-pt="<strong>Avaliação PASAT (calibração):</strong> 3 blocos de 60 ensaios a 3000, 2000 e 1500 ms; o resultado define o ISI inicial do treinamento." data-en="<strong>PASAT assessment (calibration):</strong> 3 blocks of 60 trials at 3000, 2000 and 1500 ms; the result sets the starting ISI for training."> <strong>Evaluación PASAT (calibración):</strong> 3 bloques de 60 ensayos a 3000, 2000 y 1500 ms; el resultado fija el ISI inicial del entrenamiento.</li>
-      </ul>
+      <details class="guide">
+        <summary data-pt="Como funciona" data-en="How it works">Cómo funciona</summary>
+        <p data-pt="Você verá e ouvirá uma sequência de dígitos de 1 a 9. Some os dois últimos dígitos e toque no resultado (2 a 18) antes do próximo dígito. O primeiro dígito não tem resposta. Teclado: 2–9 de um dígito e 10–18 com dois dígitos (p. ex. 1 e 8)." data-en="You will see and hear a sequence of digits from 1 to 9. Add the last two digits and tap the result (2 to 18) before the next digit. The first digit has no response. Keyboard: 2–9 as a single digit and 10–18 as two digits (e.g. 1 then 8).">Verás y oirás una secuencia de dígitos del 1 al 9. Suma los dos últimos dígitos y pulsa el resultado (2 a 18) antes del siguiente dígito. El primer dígito no tiene respuesta. Teclado: 2–9 de una cifra y 10–18 con dos cifras (p. ej. 1 y 8).</p>
+        <ul>
+          <li data-pt="<strong>Treinamento aPASAT:</strong> 3 blocos de 120 ensaios com 30 s de descanso; o ISI adapta-se em passos de 100 ms." data-en="<strong>aPASAT training:</strong> 3 blocks of 120 trials with 30 s breaks; the ISI adapts in steps of 100 ms."> <strong>Entrenamiento aPASAT:</strong> 3 bloques de 120 ensayos con 30 s de descanso; el ISI se adapta en pasos de 100 ms.</li>
+          <li data-pt="<strong>Adaptação:</strong> 4 respostas corretas consecutivas aceleram 100 ms; 4 erros ou omissões consecutivos tornam mais lento 100 ms." data-en="<strong>Adaptation:</strong> 4 consecutive correct responses speed up by 100 ms; 4 consecutive errors or omissions slow down by 100 ms."> <strong>Adaptación:</strong> 4 respuestas correctas seguidas aceleran 100 ms; 4 errores u omisiones seguidos ralentizan 100 ms.</li>
+          <li data-pt="<strong>Avaliação PASAT (calibração):</strong> 3 blocos de 60 ensaios a 3000, 2000 e 1500 ms; o resultado define o ISI inicial do treinamento." data-en="<strong>PASAT assessment (calibration):</strong> 3 blocks of 60 trials at 3000, 2000 and 1500 ms; the result sets the starting ISI for training."> <strong>Evaluación PASAT (calibración):</strong> 3 bloques de 60 ensayos a 3000, 2000 y 1500 ms; el resultado fija el ISI inicial del entrenamiento.</li>
+        </ul>
+      </details>
       <button id="startTraining" class="primary" data-pt="Iniciar treinamento (aPASAT)" data-en="Start training (aPASAT)">Iniciar entrenamiento (aPASAT)</button>
-      <button id="startEval" class="ghost" style="width: 100%; margin-top: 10px;" data-pt="Avaliação PASAT (calibração)" data-en="PASAT assessment (calibration)">Evaluación PASAT (calibración)</button>
+      <button id="startEval" class="ghost block" data-pt="Avaliação PASAT (calibração)" data-en="PASAT assessment (calibration)">Evaluación PASAT (calibración)</button>
       <p class="hint" data-pt="O dígito é mostrado na tela e reproduzido por voz quando disponível. O progresso e o histórico são salvos neste navegador." data-en="The digit is shown on screen and spoken aloud when available. Progress and history are saved in this browser.">El dígito se muestra en pantalla y se reproduce por voz cuando está disponible. El progreso y el historial se guardan en este navegador.</p>
-      <button id="reset" class="ghost" style="margin-top: 8px;" data-pt="Reiniciar progresso" data-en="Reset progress">Reiniciar progreso</button>
+      <button id="reset" class="ghost reset" data-pt="Reiniciar progresso" data-en="Reset progress">Reiniciar progreso</button>
       <p id="history" class="hint"></p>
     </section>
 

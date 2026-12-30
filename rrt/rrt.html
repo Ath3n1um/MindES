@@ -35,10 +35,10 @@
       flex: 1;
       height: 8px;
       border-radius: 2px;
-      background: #333333;
+      background: var(--border);
       min-width: 2px;
     }
-    .bar span.on { background: var(--ok); }
+    .bar span.on { background: var(--accent); }
     .stage {
       min-height: 240px;
       display: flex;
@@ -47,9 +47,10 @@
       justify-content: center;
       text-align: center;
       gap: 6px;
-      background: #111111;
-      border-radius: 12px;
-      padding: 18px 20px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
       margin-bottom: 14px;
     }
     #premises { width: 100%; }
@@ -72,19 +73,19 @@
       min-height: 1.5em;
       margin: 0 0 10px;
       text-align: center;
-      font-weight: 750;
+      font-weight: 700;
       font-size: 1.15rem;
     }
     .feedback.ok { color: var(--ok); }
     .feedback.danger { color: var(--danger); }
     .choice {
       padding: 16px 10px;
-      font-weight: 750;
+      font-weight: 700;
       font-size: 1.05rem;
     }
-    .choice.yes { background: #17553d; color: #eafff5; }
-    .choice.no { background: #6b2028; color: #fff0f0; }
-    .choice:disabled { opacity: .4; }
+    .choice.yes { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok); }
+    .choice.no { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+    .choice:disabled { opacity: .45; }
   </style>
 </head>
 <body>
@@ -103,14 +104,17 @@
     </section>
 
     <section id="setup" class="panel">
-      <p data-pt="Responda em inglês conforme as pistas relacionais: <strong>same as</strong> (igual a), <strong>opposite to</strong> (oposto a), <strong>more than</strong> (mais que) e <strong>less than</strong> (menos que). Os estímulos são sílabas sem sentido que nunca se repetem." data-en="Answer in English according to the relational cues: <strong>same as</strong>, <strong>opposite to</strong>, <strong>more than</strong> and <strong>less than</strong>. The stimuli are nonsense syllables that never repeat.">Responde en inglés según las pistas relacionales: <strong>same as</strong> (igual que), <strong>opposite to</strong> (opuesto a), <strong>more than</strong> (más que) y <strong>less than</strong> (menos que). Los estímulos son sílabas sin sentido que nunca se repiten.</p>
-      <ul>
-        <li data-pt="<strong>Treinamento:</strong> cada etapa apresenta ensaios de um mesmo tipo. Consiga <strong>16 acertos consecutivos</strong> (um erro reinicia a sequência) e depois passe em uma <strong>prova de 16 ensaios sem feedback</strong>; você deve acertar os 16 para avançar de etapa." data-en="<strong>Training:</strong> each stage presents trials of a single type. Achieve <strong>16 consecutive correct answers</strong> (one error resets the streak) and then pass a <strong>16-trial test without feedback</strong>; you must get all 16 right to move to the next stage."><strong>Entrenamiento:</strong> cada etapa presenta ensayos de un mismo tipo. Consigue <strong>16 aciertos consecutivos</strong> (un fallo reinicia la racha) y después supera una <strong>prueba de 16 ensayos sin retroalimentación</strong>; debes acertar los 16 para pasar de etapa.</li>
-        <li data-pt="Durante o treinamento há feedback Correct/Wrong de 1 segundo e um bipe breve nos acertos. Na prova não há feedback." data-en="During training there is 1-second Correct/Wrong feedback and a short beep on correct answers. There is no feedback during the test.">Durante el entrenamiento hay retroalimentación Correct/Wrong de 1 segundo y un pitido breve en los aciertos. En la prueba no hay retroalimentación.</li>
-        <li data-pt="Máximo de <strong>5 etapas novas por dia</strong>. O progresso é salvo neste navegador. Cada etapa superada dá pontos/tickets (1 ponto por etapa 1–10, 2 por 11–20, 3 por 21–30, 4 por 31–40, 5 a partir da 41)." data-en="Maximum of <strong>5 new stages per day</strong>. Progress is saved in this browser. Each passed stage awards points/tickets (1 point for stages 1–10, 2 for 11–20, 3 for 21–30, 4 for 31–40, 5 from stage 41 onward).">Máximo <strong>5 etapas nuevas por día</strong>. El progreso se guarda en este navegador. Cada etapa superada da puntos/tickets (1 punto por etapa 1–10, 2 por 11–20, 3 por 21–30, 4 por 31–40, 5 desde la 41).</li>
-        <li data-pt="<strong>Avaliação RAI:</strong> 55 ensaios, um por cada etapa, sem feedback; a pontuação é o total de acertos em 55." data-en="<strong>RAI Assessment:</strong> 55 trials, one per stage, without feedback; the score is the total number of correct answers out of 55."><strong>Evaluación RAI:</strong> 55 ensayos, uno por cada etapa, sin retroalimentación; la puntuación es el total de aciertos sobre 55.</li>
-        <li data-pt="Cada ensaio tem um limite de <strong>30 s</strong> por padrão (o temporizador é destacado nos últimos 10 s); se expirar, é registrado como incorreto. Os botões YES/NO são posicionados aleatoriamente à esquerda/direita em cada ensaio." data-en="Each trial has a default limit of <strong>30 s</strong> (the timer is highlighted during the last 10 s); if it expires, the trial is recorded as incorrect. The YES/NO buttons are randomly placed left/right on each trial.">Cada ensayo tiene un límite de <strong>30 s</strong> por defecto (el temporizador se resalta en los últimos 10 s); si expira se registra como incorrecto. Los botones YES/NO se colocan aleatoriamente a izquierda/derecha en cada ensayo.</li>
-      </ul>
+      <details class="guide">
+        <summary data-pt="Como funciona" data-en="How it works">Cómo funciona</summary>
+        <p data-pt="Responda em inglês conforme as pistas relacionais: <strong>same as</strong> (igual a), <strong>opposite to</strong> (oposto a), <strong>more than</strong> (mais que) e <strong>less than</strong> (menos que). Os estímulos são sílabas sem sentido que nunca se repetem." data-en="Answer in English according to the relational cues: <strong>same as</strong>, <strong>opposite to</strong>, <strong>more than</strong> and <strong>less than</strong>. The stimuli are nonsense syllables that never repeat.">Responde en inglés según las pistas relacionales: <strong>same as</strong> (igual que), <strong>opposite to</strong> (opuesto a), <strong>more than</strong> (más que) y <strong>less than</strong> (menos que). Los estímulos son sílabas sin sentido que nunca se repiten.</p>
+        <ul>
+          <li data-pt="<strong>Treinamento:</strong> cada etapa apresenta ensaios de um mesmo tipo. Consiga <strong>16 acertos consecutivos</strong> (um erro reinicia a sequência) e depois passe em uma <strong>prova de 16 ensaios sem feedback</strong>; você deve acertar os 16 para avançar de etapa." data-en="<strong>Training:</strong> each stage presents trials of a single type. Achieve <strong>16 consecutive correct answers</strong> (one error resets the streak) and then pass a <strong>16-trial test without feedback</strong>; you must get all 16 right to move to the next stage."><strong>Entrenamiento:</strong> cada etapa presenta ensayos de un mismo tipo. Consigue <strong>16 aciertos consecutivos</strong> (un fallo reinicia la racha) y después supera una <strong>prueba de 16 ensayos sin retroalimentación</strong>; debes acertar los 16 para pasar de etapa.</li>
+          <li data-pt="Durante o treinamento há feedback Correct/Wrong de 1 segundo e um bipe breve nos acertos. Na prova não há feedback." data-en="During training there is 1-second Correct/Wrong feedback and a short beep on correct answers. There is no feedback during the test.">Durante el entrenamiento hay retroalimentación Correct/Wrong de 1 segundo y un pitido breve en los aciertos. En la prueba no hay retroalimentación.</li>
+          <li data-pt="Máximo de <strong>5 etapas novas por dia</strong>. O progresso é salvo neste navegador. Cada etapa superada dá pontos/tickets (1 ponto por etapa 1–10, 2 por 11–20, 3 por 21–30, 4 por 31–40, 5 a partir da 41)." data-en="Maximum of <strong>5 new stages per day</strong>. Progress is saved in this browser. Each passed stage awards points/tickets (1 point for stages 1–10, 2 for 11–20, 3 for 21–30, 4 for 31–40, 5 from stage 41 onward).">Máximo <strong>5 etapas nuevas por día</strong>. El progreso se guarda en este navegador. Cada etapa superada da puntos/tickets (1 punto por etapa 1–10, 2 por 11–20, 3 por 21–30, 4 por 31–40, 5 desde la 41).</li>
+          <li data-pt="<strong>Avaliação RAI:</strong> 55 ensaios, um por cada etapa, sem feedback; a pontuação é o total de acertos em 55." data-en="<strong>RAI Assessment:</strong> 55 trials, one per stage, without feedback; the score is the total number of correct answers out of 55."><strong>Evaluación RAI:</strong> 55 ensayos, uno por cada etapa, sin retroalimentación; la puntuación es el total de aciertos sobre 55.</li>
+          <li data-pt="Cada ensaio tem um limite de <strong>30 s</strong> por padrão (o temporizador é destacado nos últimos 10 s); se expirar, é registrado como incorreto. Os botões YES/NO são posicionados aleatoriamente à esquerda/direita em cada ensaio." data-en="Each trial has a default limit of <strong>30 s</strong> (the timer is highlighted during the last 10 s); if it expires, the trial is recorded as incorrect. The YES/NO buttons are randomly placed left/right on each trial.">Cada ensayo tiene un límite de <strong>30 s</strong> por defecto (el temporizador se resalta en los últimos 10 s); si expira se registra como incorrecto. Los botones YES/NO se colocan aleatoriamente a izquierda/derecha en cada ensayo.</li>
+        </ul>
+      </details>
       <div class="fields">
         <label><span data-pt="Modo" data-en="Mode">Modo</span>
           <select id="mode">
@@ -124,7 +128,7 @@
       </div>
       <button id="start" class="primary" data-pt="Começar" data-en="Start">Comenzar</button>
       <p class="hint" data-pt="O progresso diário, os pontos e o histórico são salvos neste navegador." data-en="Daily progress, points and history are saved in this browser.">El progreso diario, los puntos y el historial se guardan en este navegador.</p>
-      <button id="reset" class="ghost" style="margin-top: 8px;" data-pt="Reiniciar progresso" data-en="Reset progress">Reiniciar progreso</button>
+      <button id="reset" class="ghost reset" data-pt="Reiniciar progresso" data-en="Reset progress">Reiniciar progreso</button>
       <p id="history" class="hint"></p>
     </section>
 

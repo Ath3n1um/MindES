@@ -4,10 +4,10 @@ Herramientas de entrenamiento cognitivo en HTML, CSS y JavaScript sin dependenci
 
 ## Estructura
 
-- `index.html`: dashboard con enlaces a las cuatro herramientas, estadísticas y botón ES/PT/EN.
+- `index.html`: dashboard con enlaces a las cuatro herramientas, progreso guardado de cada una, estadísticas y botón ES/PT/EN.
 - `stats.html` y `stats.js`: dashboard de estadísticas por herramienta (tiempo, precisión, nivel, tendencia y gráfico).
 - `lang.js`: traducción de la interfaz a portugués e inglés mediante atributos `data-pt`/`data-en` y `localStorage` (`lang`).
-- `styles.css`: tema oscuro y componentes compartidos (paleta, panel, estadísticas, botones, tarjetas).
+- `styles.css`: tema claro y minimalista y componentes compartidos (paleta, panel, estadísticas, botones, tarjetas).
 - `n-back/`: entrenamiento N-back dual adaptativo (`n-back.html`, `n-back.js`, `n-back.test.js`).
 - `posner/`: entrenamiento Posner adaptativo (`posner.html`, `posner.js`, `posner.test.js`).
 - `rrt/`: entrenamiento RRT/SMART y evaluación RAI (`rrt.html`, `rrt.js`, `rrt.test.js`).
